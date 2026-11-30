@@ -89,7 +89,7 @@
 
         <div class="portrait-col">
           <div class="portrait-frame">
-            <img src="img/portrait.jpg" alt="Peter Sharpe smiling outdoors overlooking a lake and autumn hills" width="720" height="720">
+            <img src="img/portrait.jpg" alt="Peter Sharpe smiling outdoors above autumn hills" width="720" height="720">
           </div>
           <p class="portrait-meta">
             Greater Boston, MA<br>
@@ -110,7 +110,7 @@
         <div class="research-grid">
           <article class="card">
             <a class="card-media" href="img/work/globe-fields.png" target="_blank" rel="noopener">
-              <img src="img/work/globe-fields.png" alt="GLOBE predicted velocity magnitude and pressure coefficient fields compared with CFD truth on AirfRANS" loading="lazy">
+              <img src="img/work/globe-fields.png" alt="GLOBE predicted velocity magnitude and pressure coefficient fields compared with CFD truth on AirfRANS" width="1400" height="675" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-top">
@@ -122,9 +122,10 @@
                 with exact Euclidean equivariance, discretization and unit invariance, non-watertight
                 mesh support, and <em>O</em>(<em>N</em> log <em>N</em>) GPU dual-tree far-field
                 communication. On the <a href="https://arxiv.org/abs/2212.07564">AirfRANS</a> Full
-                benchmark, a ~117k-parameter model reaches about 50x lower pressure MSE than the next-best
-                published ML surrogate (and over 200x below dataset baselines), while scaling to full 3D
-                car meshes.
+                benchmark, a ~117k-parameter model reaches about 50x lower pressure MSE than the
+                strongest published ML surrogate (48x volume, 46x surface vs. enf2enf), and roughly
+                200-550x lower error than the original AirfRANS baselines across fields, while scaling
+                to full 3D car meshes.
               </p>
               <p class="card-meta">Single-author paper &middot; open source in NVIDIA PhysicsNeMo</p>
               <div class="card-links">
@@ -138,7 +139,7 @@
 
           <article class="card">
             <a class="card-media" href="img/work/isla-wake.png" target="_blank" rel="noopener">
-              <img src="img/work/isla-wake.png" alt="Reference CFD velocity slice compared against ISLA prediction and difference map in the wake of a 3D car" loading="lazy">
+              <img src="img/work/isla-wake.png" alt="Reference CFD speed slice around a 3D car compared with ISLA prediction and difference map, with a near-wake close-up" width="1400" height="671" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-top">
@@ -147,13 +148,14 @@
               </div>
               <p>
                 Invariant Slice Attention (ISLA) is a coordinate-free, measure-weighted slice-attention
-                transformer for steady, boundary-driven PDEs. Geometry enters only through pairwise distances and relative angles
-                to equivariant slice anchors, lengths and fields are nondimensionalized from boundary and
-                fluid scales, and boundary sums use area-weighted quadrature, yielding <em>E</em>(3)
-                equivariance (up to optional token subsampling and tree clustering) and re-meshing
-                consistency. Achieves 1.9x and 2.2x lower mean reference-scaled velocity and pressure
-                errors than the best baseline on AeroZoo, and trails only GLOBE on full AirfRANS
-                (1.6-2.6x lower error than prior slice-attention models across every field).
+                transformer for steady, boundary-driven PDEs. Geometry enters only through pairwise
+                distances and relative angles to equivariant slice anchors. Lengths and fields are
+                nondimensionalized from boundary and fluid scales, and boundary sums use area-weighted
+                quadrature, giving <em>E</em>(3) equivariance (up to optional token subsampling and tree
+                clustering) and re-meshing consistency. ISLA achieves 1.9x and 2.2x lower mean
+                reference-scaled velocity and pressure errors than the best baseline on AeroZoo, and
+                trails only GLOBE on full AirfRANS (1.6-2.6x lower error than the two Transolver-family
+                baselines in every field).
               </p>
               <p class="card-meta">Single-author paper &middot; open source in NVIDIA PhysicsNeMo</p>
               <div class="card-links">
@@ -166,7 +168,7 @@
 
           <article class="card">
             <a class="card-media dark-bg flush" href="img/work/aerozoo-jackalope.jpg" target="_blank" rel="noopener">
-              <img src="img/work/aerozoo-jackalope.jpg" alt="3D CFD streamlines and surface pressure around the AeroZoo jackalope in an opposed-sphere enclosure" loading="lazy">
+              <img src="img/work/aerozoo-jackalope.jpg" alt="3D CFD streamlines and surface pressure around the AeroZoo jackalope in an opposed-sphere enclosure" width="1080" height="780" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-top">
@@ -196,7 +198,7 @@
 
           <article class="card">
             <a class="card-media" href="img/work/mesh-bcs.png" target="_blank" rel="noopener">
-              <img src="img/work/mesh-bcs.png" alt="Variable boundary-condition PDE example showing exact solution against geometry-only, global BC, and per-boundary BC models" loading="lazy">
+              <img src="img/work/mesh-bcs.png" alt="Variable boundary-condition PDE example showing exact solution against geometry-only, global BC, and per-boundary BC models" width="1100" height="790" loading="lazy">
             </a>
             <div class="card-body">
               <div class="card-top">
@@ -205,13 +207,13 @@
               </div>
               <p>
                 A dimensionally generic, differentiable, GPU-accelerated mesh library in PyTorch built on
-                <a href="https://github.com/pytorch/tensordict">TensorDict</a> and
-                <a href="https://github.com/NVIDIA/warp">Warp</a>, storing full
-                <code>DomainMesh</code> boundary-value problems alongside mesh topology and tensor
-                fields. On one NVIDIA GB200 GPU, operations on a 17.7M-triangle
-                <a href="https://arxiv.org/abs/2408.11969">DrivAerML</a> car surface run
-                6.2-1,068x faster than 72-thread CPU VTK, case loading is 8.0-88x faster, and pipelined
-                on-the-fly GPU preprocessing adds ~2.1% training overhead.
+                <a href="https://github.com/pytorch/tensordict">TensorDict</a>, with
+                <a href="https://github.com/NVIDIA/warp">NVIDIA Warp</a> GPU kernels for signed-distance
+                queries and surface remeshing. Storing full <code>DomainMesh</code> boundary-value
+                problems cuts a variable-BC heat-conduction error from 87% to 6-9%. On one NVIDIA GB200
+                GPU, operations on a 17.7M-triangle <a href="https://arxiv.org/abs/2408.11969">DrivAerML</a>
+                car surface run 6.2-1,068x faster than 72-thread CPU VTK, case loading is 8.0-88x faster,
+                and pipelined on-the-fly GPU preprocessing adds ~2.1% overhead on a 127 ms Transolver step.
               </p>
               <p class="card-meta">With Corey Adams, Negin Sobhani, and Sanjay Choudhry</p>
               <div class="card-links">
@@ -242,9 +244,13 @@
             <p>
               Lead maintainer and release manager of <code>pytorch/tensordict</code> (created by
               <a href="https://github.com/vmoens">Vincent Moens</a>), one of the nine PyTorch Domains
-              libraries. A core tensor container underneath TorchRL, Isaac Lab (via <code>rsl_rl</code>),
-              NeMo-RL, <code>verl</code>, and PhysicsNeMo-Mesh. Release <code>v0.15.0</code> delivered a
-              1.77x geometric-mean speedup across 177 microbenchmarks, including 5.7x faster key access.
+              libraries. A core tensor container underneath <a href="https://github.com/pytorch/rl">TorchRL</a>,
+              <a href="https://github.com/isaac-sim/IsaacLab">Isaac Lab</a> (via
+              <a href="https://github.com/leggedrobotics/rsl_rl"><code>rsl_rl</code></a>),
+              <a href="https://github.com/NVIDIA-NeMo/RL">NeMo-RL</a>,
+              <a href="https://github.com/volcengine/verl"><code>verl</code></a>, and PhysicsNeMo-Mesh.
+              Release <code>v0.15.0</code> delivered a 1.77x geometric-mean speedup across 177
+              microbenchmarks, including 5.7x faster key access.
             </p>
             <div class="oss-links">
               <a href="https://github.com/pytorch/tensordict">GitHub</a>
@@ -275,7 +281,7 @@
               <span class="stat-tag">3.0M+ downloads &middot; 1.4k stars</span>
             </div>
             <div class="oss-thumb dark-bg">
-              <img src="img/work/aerosandbox-vlm.png" alt="AeroSandbox 3D vortex lattice aerodynamic analysis of a wing and tail with control surfaces" loading="lazy">
+              <img src="img/work/aerosandbox-vlm.png" alt="AeroSandbox 3D vortex lattice aerodynamic analysis of a wing and tail with control surfaces" width="1148" height="900" loading="lazy">
             </div>
             <p>
               Differentiable engineering design optimization framework in Python with end-to-end
@@ -295,7 +301,7 @@
               <span class="stat-tag">~1.4M downloads &middot; 510 stars</span>
             </div>
             <div class="oss-thumb">
-              <img src="img/work/neuralfoil-kulfan.png" alt="NeuralFoil 18-parameter Kulfan CST airfoil shape parameterization modes" loading="lazy">
+              <img src="img/work/neuralfoil-kulfan.png" alt="NeuralFoil 18-parameter Kulfan CST airfoil shape parameterization modes" width="990" height="900" loading="lazy">
             </div>
             <p>
               Physics-informed airfoil aerodynamics solver in pure NumPy. Computes viscous, compressible
@@ -342,7 +348,7 @@
             <span class="pub-year">2026</span>
             <div>
               <a class="pub-title" href="https://arxiv.org/abs/2611.17152">AeroZoo: A Benchmark of Well-Posed Flow Problems for Foundation Models of Aerodynamics</a>
-              <div class="pub-authors"><strong>Peter Sharpe</strong>*, Carmelo Gonzales*, Corey Adams, Mohammadmehdi Ataei, Sanjay Choudhry (*equal contribution)</div>
+              <div class="pub-authors"><strong>Peter Sharpe</strong>*, Carmelo Gonzales*, Corey Adams, Mohammadmehdi Ataei, Sanjay Choudhry (*lead authors)</div>
               <div class="pub-venue">arXiv:2611.17152 &middot; <a href="https://huggingface.co/datasets/nvidia/AeroZoo">Hugging Face dataset</a></div>
             </div>
           </li>
@@ -426,7 +432,7 @@
             <li class="pub-item">
               <span class="pub-year">2025</span>
               <div>
-                <a class="pub-title" href="https://doi.org/10.3390/jmse13101998">Reducing Aerodynamic Interference Through Layout Optimization of Symmetrically Cambered Wingsails</a>
+                <a class="pub-title" href="https://doi.org/10.3390/jmse13101998">Reducing Aerodynamic Interference Through Layout Optimization of Symmetrically Cambered Wingsails: A Comparative Study of In-Line and Parallel Configurations</a>
                 <div class="pub-authors">Stephan van Reen, Jianfeng Lin, Jiqiang Niu, <strong>Peter Sharpe</strong>, et al.</div>
                 <div class="pub-venue">Journal of Marine Science and Engineering</div>
               </div>
@@ -560,7 +566,7 @@
                   <span class="exp-org">NDSEG Fellowship</span>
                   <span class="exp-date">2019</span>
                 </div>
-                <div class="exp-desc">U.S. Department of Defense National Defense Science and Engineering Graduate Fellow (one of 16 recipients nationally in AeroAstro).</div>
+                <div class="exp-desc">U.S. Department of Defense National Defense Science and Engineering Graduate Fellow (one of 16 recipients nationally in Aeronautical and Astronautical Engineering).</div>
               </li>
               <li>
                 <div class="exp-row">
@@ -592,7 +598,7 @@
 
         <div class="beyond-grid">
           <article class="beyond-card">
-            <img src="img/projects/firefly.jpg" alt="Project Firefly Mach 0.8 rocket-powered autonomous micro-UAV render" loading="lazy">
+            <img src="img/projects/firefly.jpg" alt="Project Firefly Mach 0.8 rocket-powered autonomous micro-UAV render" width="1024" height="768" loading="lazy">
             <div class="pad">
               <h3><a href="https://www.popularmechanics.com/military/aviation/a13938789/mit-developing-mach-08-rocket-drone-for-the-air-force/">Project Firefly</a></h3>
               <p>Led multidisciplinary design optimization, aerodynamics, and integration for a Mach 0.8 rocket-powered autonomous micro-UAV at MIT, extending projected range from 60 km to 340 km.</p>
@@ -600,15 +606,15 @@
           </article>
 
           <article class="beyond-card">
-            <img src="img/projects/glider2.jpg" alt="Peter Sharpe sitting in the cockpit of an ASK 21 sailplane glider" loading="lazy">
+            <img src="img/projects/glider2.jpg" alt="Peter Sharpe sitting in the cockpit of a sailplane glider" width="4032" height="3024" loading="lazy">
             <div class="pad">
               <h3>Gliders &amp; RC Aircraft</h3>
-              <p>Glider flying, custom RC aircraft testbeds, and piloting for MIT and WashU in the <a href="https://youtu.be/ARXdr8wy63M">AIAA Design/Build/Fly</a> competition (2017-2024).</p>
+              <p>Glider flying, custom RC aircraft testbeds, founding WashU Design/Build/Fly, and piloting for MIT in the <a href="https://youtu.be/ARXdr8wy63M">AIAA Design/Build/Fly</a> competition (2019-2024).</p>
             </div>
           </article>
 
           <article class="beyond-card">
-            <img src="img/projects/goose-painting2.jpg" alt="Watercolor painting of a Canada goose in a meadow beside a paint palette" loading="lazy">
+            <img src="img/projects/goose-painting2.jpg" alt="Watercolor painting of a Canada goose in a meadow beside a paint palette" width="4032" height="3024" loading="lazy">
             <div class="pad">
               <h3>Beyond Engineering</h3>
               <p>Outside of research, I enjoy rock climbing, sailing, cycling, making music, and the occasional watercolor goose. If it involves math or physics, I'm probably interested in it.</p>
