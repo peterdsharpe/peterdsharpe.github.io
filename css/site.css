@@ -188,34 +188,7 @@ code {
   color: var(--ink);
   max-width: 66ch;
 }
-.bio:last-of-type { margin-bottom: 20px; }
-
-.notice {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 11px 14px;
-  margin: 0 0 22px;
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
-  border-radius: 10px;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  max-width: 66ch;
-}
-.notice-tag {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--badge-ink);
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-  padding: 2px 7px;
-  border-radius: 999px;
-}
+.bio:last-of-type { margin-bottom: 22px; }
 
 .profile-links {
   display: flex;
