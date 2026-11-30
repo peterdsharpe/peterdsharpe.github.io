@@ -1,405 +1,662 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-116335955-1');
-    </script>
-
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  
-  <meta property="og:url" content="//peterdsharpe.github.io/" />
-  <meta property="og:title" content="Peter Sharpe - Website" />
-  <meta property="og:description" content="Access to my online resume and updates on my various projects." />
-  <meta property="og:image" content="img/metathumbnail.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peter Sharpe - Physics-AI &amp; Scientific Machine Learning</title>
+  <meta name="description" content="Peter Sharpe: Senior Scientific Machine Learning Software Engineer at NVIDIA (PhysicsNeMo), MIT PhD, and lead maintainer of PyTorch TensorDict. Research in neural PDE surrogates, equivariant architectures, computational fluid dynamics, and design optimization.">
+  <meta name="author" content="Peter Sharpe">
 
-  <title>Peter Sharpe</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://peterdsharpe.github.io/">
+  <meta property="og:title" content="Peter Sharpe - Physics-AI &amp; Scientific Machine Learning">
+  <meta property="og:description" content="Senior Scientific Machine Learning Software Engineer at NVIDIA (PhysicsNeMo), MIT PhD. GLOBE (NeurIPS 2026), ISLA, AeroZoo, PhysicsNeMo-Mesh, PyTorch TensorDict, AeroSandbox, and NeuralFoil.">
+  <meta property="og:image" content="https://peterdsharpe.github.io/img/portrait.jpg">
 
-  <!-- Bootstrap core CSS -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
 
-  <!-- Custom fonts for this template -->
-  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 
-  <!-- Custom styles for this template -->
-  <link href="css/grayscale.css" rel="stylesheet">
-  
-  <!-- Website Icon -->
-  <link rel="icon" href="Favicon.jpg">
-
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-
-<body id="page-top">
-
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand js-scroll-trigger" href="#page-top">Peter Sharpe</a>
-      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-        Menu
-        <i class="fas fa-bars"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Header -->
-  <header class="masthead">
-    <div class="container d-flex h-100 align-items-center">
-      <div class="mx-auto text-center">
-        <h1 class="mx-auto my-0 text-uppercase">Peter Sharpe</h1>
-        <h2 class="text-white-50 mx-auto mt-2 mb-4">Aircraft Design, Multidisciplinary Design Optimization, and Applied Aerodynamics</h2>
-        <h2 class="text-white-50 mx-auto mt-2 mb-5">Ph.D. Candidate in Aeronautics and Astronautics<br>Massachusetts Institute of Technology (MIT)</h2>
-		
-        <a href="#about" class="btn btn-primary js-scroll-trigger">About</a>
-        <a href="https://www.linkedin.com/in/peter-sharpe-5b8a0b119/" class="btn btn-primary js-scroll-trigger">Resume</a>
-        
-        <p><br><br><img class="img-fluid" src="img/scrolldown.svg" width="50"></p>
-      </div>
-      
+<body id="top">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">Peter Sharpe</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#research">Research</a>
+        <a href="#software">Software</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Background</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></button>
+      </nav>
     </div>
   </header>
 
-  <!-- About Section -->
-  <section id="about" class="about-section text-center">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 mx-auto">
-          <h2 class="text-white mb-4">About Me</h2>
-          <p class="text-white-50 mx-aut mt-2 mb-5">
-            Hello there! My name is Peter Sharpe, and I'm a graduate student studying aircraft design, multidisciplinary design optimization (MDO), and applied aerodynamics in MIT's Department of Aeronautics and Astronautics. Welcome to my website! Come in. Have some tea. Stay a while.
-            <br><br>
-            Here, you'll find a portfolio containing a few of the projects that I've been working on lately! Due to the confidentiality of the designs and software produced through my professional activity, the projects listed here are exclusively academic or personal projects. For more details about my professional work, please see my <a href="https://www.linkedin.com/in/peter-sharpe-5b8a0b119/">resume</a> or <a href="https://github.com/peterdsharpe">Github</a>!
-            <br><br>
-            Please excuse any dead links, missing pictures, and 404 errors; this website is currently under construction!
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Peter Sharpe</h1>
+          <p class="role-line">
+            <strong>Senior Scientific Machine Learning Software Engineer</strong> at
+            <a href="https://github.com/NVIDIA/physicsnemo">NVIDIA PhysicsNeMo</a>
+            &middot; MIT PhD
+          </p>
+
+          <p class="bio">
+            I research physics-informed machine learning architectures, datasets, and GPU software for
+            systems governed by partial differential equations (especially fluid mechanics and
+            engineering design optimization). My work starts from two requirements for any physics model,
+            classical or learned: it should receive the complete, well-posed boundary-value problem, and
+            its predictions should satisfy the problem's physical symmetries by construction (equivariance
+            to rigid motions, unit invariance, and consistency under mesh refinement).
+          </p>
+
+          <p class="bio">
+            In open source, I serve as lead maintainer and release manager of
+            <a href="https://github.com/pytorch/tensordict">PyTorch TensorDict</a>, designed
+            <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/mesh">PhysicsNeMo-Mesh</a>,
+            and created <a href="https://github.com/peterdsharpe/AeroSandbox">AeroSandbox</a> and
+            <a href="https://github.com/peterdsharpe/NeuralFoil">NeuralFoil</a>. Before NVIDIA, I worked
+            on PDE surrogates at <a href="https://www.pasteurlabs.ai/">Pasteur Labs</a> and completed my
+            PhD in Computational Science and Engineering at MIT AeroAstro in 2024.
+          </p>
+
+          <div class="notice">
+            <span class="notice-tag">NeurIPS 2026</span>
+            <span>
+              Presenting <a href="https://arxiv.org/abs/2511.15856">GLOBE</a> in Atlanta on
+              <strong>Friday, Dec 11</strong> (Hall C1, Poster Session 6, 4:30-7:30 PM ET). Say hi if
+              you're around!
+            </span>
+          </div>
+
+          <div class="profile-links">
+            <a class="pill-link primary" href="https://scholar.google.com/citations?user=2nHAAw8AAAAJ">Google Scholar</a>
+            <a class="pill-link" href="https://github.com/peterdsharpe">GitHub</a>
+            <a class="pill-link" href="https://www.linkedin.com/in/peterdsharpe/">LinkedIn</a>
+            <a class="pill-link" href="https://huggingface.co/peterdsharpe">Hugging Face</a>
+            <a class="pill-link" href="https://orcid.org/0000-0001-9899-9171">ORCID</a>
+            <a class="pill-link" href="mailto:peterdsharpe@gmail.com">Email</a>
+          </div>
+        </div>
+
+        <div class="portrait-col">
+          <div class="portrait-frame">
+            <img src="img/portrait.jpg" alt="Peter Sharpe smiling outdoors overlooking a lake and autumn hills" width="720" height="720">
+          </div>
+          <p class="portrait-meta">
+            Greater Boston, MA<br>
+            <a href="mailto:peterdsharpe@gmail.com">peterdsharpe@gmail.com</a>
           </p>
         </div>
       </div>
-      <!-- <img src="img/projects/plane.png" class="img-fluid" alt=""> -->
-    </div>
-  </section>
+    </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="projects-section bg-light">
-
-    <div class="container">
-      <div class="row justify-content-center">
-        <h2 class="text-black mb-4">Projects</h2>
-      </div>
-    </div>
-
-    <div class="container">
-
-      <!-- Featured Project Row -->
-<!--       <div class="row align-items-center no-gutters mb-4 mb-lg-5">
-        <div class="col-xl-8 col-lg-7">
-          <img class="img-fluid mb-3 mb-lg-0" src="img/projects/simulation_report.png" alt="">
+    <!-- Selected Research -->
+    <section id="research" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Selected Research</h2>
+          <p class="sec-sub">Well-posed inputs, built-in symmetries, and GPU-native mesh infrastructure</p>
         </div>
-        <div class="col-xl-4 col-lg-5">
-          <div class="featured-text text-center text-lg-left">
-            <h4>Engineering Simulations</h4>
-            <p class="text-black-50 mb-0">Through my proficiency in both mechanical engineering and software, I have developed <a href="http://resume.cfoyer.com/files/documents/Tata%20Steel%20Heat%20Model%20Report%20-%20Christophe%20Foyer.pdf">custom-designed simulations</a> to model physical systems and estimate desired variables both as part of small teams, and on personal projects.</p>
-          </div>
-        </div>
-      </div> -->
 
-
-      <!-- Project Text Left -->
-      <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-        <div class="col-lg-6">
-          <img class="img-fluid" src="img/projects/firefly.jpg" alt="">
-        </div>
-        <div class="col-lg-6 order-lg-first">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-right">
-                <h4 class="text-white"> <a href="https://www.popularmechanics.com/military/aviation/a13938789/mit-developing-mach-08-rocket-drone-for-the-air-force/">Project Firefly @ MIT AeroAstro</a> </h4>
-                <p class="mb-0 text-white-50">I'm currently working on multidisciplinary design optimization for Firefly, a Mach 0.8 rocket-propelled autonomous drone. Firefly is fascinating to design, as it has many overlapping challenges: transonic shockwave formation, transitional Reynolds numbers, extreme thermal gradients, slow-burn propellants, wing unfolding, deployment stabilization, extremely high-altitude flight (>70,000 ft), and miniature electronics, to name a few. For more info, <a href="https://www.popularmechanics.com/military/aviation/a13938789/mit-developing-mach-08-rocket-drone-for-the-air-force/">click here</a>!</a></p>
-                <hr class="d-none d-lg-block mb-0 mr-0">
+        <div class="research-grid">
+          <article class="card">
+            <a class="card-media" href="img/work/globe-fields.png" target="_blank" rel="noopener">
+              <img src="img/work/globe-fields.png" alt="GLOBE predicted velocity magnitude and pressure coefficient fields compared with CFD truth on AirfRANS" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>GLOBE</h3>
+                <span class="venue">NeurIPS 2026 &middot; Patent pending</span>
+              </div>
+              <p>
+                A boundary-integral-inspired neural field architecture for steady, boundary-driven PDEs
+                with exact Euclidean equivariance, discretization and unit invariance, non-watertight
+                mesh support, and <em>O</em>(<em>N</em> log <em>N</em>) GPU dual-tree far-field
+                communication. On the <a href="https://arxiv.org/abs/2212.07564">AirfRANS</a> Full
+                benchmark, a ~117k-parameter model reaches about 50x lower pressure MSE than the next-best
+                published ML surrogate (and over 200x below dataset baselines), while scaling to full 3D
+                car meshes.
+              </p>
+              <p class="card-meta">Single-author paper &middot; open source in NVIDIA PhysicsNeMo</p>
+              <div class="card-links">
+                <a href="https://arxiv.org/abs/2511.15856">Paper (arXiv)</a>
+                <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/models/globe">Code</a>
+                <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/examples/cfd/external_aerodynamics/globe/airfrans/README.html">2D AirfRANS</a>
+                <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/examples/cfd/external_aerodynamics/globe/drivaer/README.html">3D Car</a>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </article>
 
-
-      <!-- Project Text Right -->
-      <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-        <div class="col-lg-6">
-          <img src="https://peterdsharpe.github.io/AeroSandbox/media/images/vlm1.png" class="img-fluid" alt="">
-          <!--<img class="img-fluid" src="img/demo-image-01.jpg" alt="">-->
-        </div>
-        <div class="col-lg-6">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-left">
-                <h4 class="text-white"> <a href="https://peterdsharpe.github.io/AeroSandbox">AeroSandbox</a> </h4>
-                <p class="mb-0 text-white-50"> An open-source Python sandbox for playing around with aerodynamics ideas related to vortex lattice methods, coupled viscous/inviscid flow calculation methods, automatic differentiation for gradient computations, aircraft design optimization, and the like. For more info, <a href="https://peterdsharpe.github.io/AeroSandbox">click here</a>!</p>
-
-                <!-- <p class="mb-0 text-white-50">A few examples of my <a href="https://blog.cfoyer.com/2018/05/11/tricopter-3.html">aerospace projects</a>, including personal projects and my experience co-founding <a href="https://engineering.wustl.edu/news/Pages/WashU-teams-The-Wrighton-Flyer-drone-places-high-in-first-competition.aspx">Washington University's AIAA Design/Build/Fly</a> competition team.</p> -->
-                <hr class="d-none d-lg-block mb-0 ml-0">
+          <article class="card">
+            <a class="card-media" href="img/work/isla-wake.png" target="_blank" rel="noopener">
+              <img src="img/work/isla-wake.png" alt="Reference CFD velocity slice compared against ISLA prediction and difference map in the wake of a 3D car" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>ISLA</h3>
+                <span class="venue">arXiv 2026 &middot; Patent pending</span>
+              </div>
+              <p>
+                Invariant Slice Attention (ISLA) is a coordinate-free, measure-weighted slice-attention
+                transformer for steady, boundary-driven PDEs. Geometry enters only through pairwise distances and relative angles
+                to equivariant slice anchors, lengths and fields are nondimensionalized from boundary and
+                fluid scales, and boundary sums use area-weighted quadrature, yielding <em>E</em>(3)
+                equivariance (up to optional token subsampling and tree clustering) and re-meshing
+                consistency. Achieves 1.9x and 2.2x lower mean reference-scaled velocity and pressure
+                errors than the best baseline on AeroZoo, and trails only GLOBE on full AirfRANS
+                (1.6-2.6x lower error than prior slice-attention models across every field).
+              </p>
+              <p class="card-meta">Single-author paper &middot; open source in NVIDIA PhysicsNeMo</p>
+              <div class="card-links">
+                <a href="https://arxiv.org/abs/2611.17141">Paper (arXiv)</a>
+                <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/experimental/models/isla">Code</a>
+                <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/isla.html">Docs</a>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </article>
 
-      <!-- Project Text Left -->
-      <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-        <div class="col-lg-6">
-          <img class="img-fluid" src="img/projects/dbf.jpeg" alt="">
-        </div>
-        <div class="col-lg-6 order-lg-first">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-right">
-                <h4 class="text-white"> <a href="https://engineering.wustl.edu/news/Pages/WashU-teams-The-Wrighton-Flyer-drone-places-high-in-first-competition.aspx">WashU Design/Build/Fly</a> </h4>
-                <p class="mb-0 text-white-50">During undergrad, I founded and led WashU Design/Build/Fly, our aerospace design competition team. We annually design, build, and fly an airplane from scratch to compete with hundreds of teams in <a href="https://www.aiaa.org/dbf">AIAA Design/Build/Fly</a>. Check out this <a href="https://youtu.be/MYpqwya8Jh4">video</a> and <a href="https://engineering.wustl.edu/news/Pages/WashU-teams-The-Wrighton-Flyer-drone-places-high-in-first-competition.aspx">news article</a> from our first year at competition, where we were the highest-placing team in the Midwest!</a></p>
-                <hr class="d-none d-lg-block mb-0 mr-0">
+          <article class="card">
+            <a class="card-media dark-bg flush" href="img/work/aerozoo-jackalope.jpg" target="_blank" rel="noopener">
+              <img src="img/work/aerozoo-jackalope.jpg" alt="3D CFD streamlines and surface pressure around the AeroZoo jackalope in an opposed-sphere enclosure" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>AeroZoo</h3>
+                <span class="venue">arXiv 2026 &middot; CC BY 4.0</span>
+              </div>
+              <p>
+                An open dataset and benchmark of 3,815 time-mean 3D URANS simulations with transition
+                modeling (2,816 canonical benchmark cases). Every sample has its own geometry, boundary
+                conditions, size, and Reynolds number (10<sup>3</sup> to 10<sup>8</sup>) across 7
+                geometry families and 8 enclosures, with 22 frozen geometry-disjoint splits (3 scaling,
+                19 out-of-distribution). Passing boundary conditions as input tokens cuts
+                <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/geotransolver.html">GeoTransolver</a>'s
+                random-split mean velocity error from 89.8% to 15.2% of inlet speed (uniform flow:
+                44.0%), while held-out enclosures or boundary-condition layouts raise ISLA's mean velocity
+                error 3.8-8.4x on shared test samples.
+              </p>
+              <p class="card-meta">
+                Co-led with Carmelo Gonzales; with Corey Adams, Mohammadmehdi Ataei, and Sanjay Choudhry
+              </p>
+              <div class="card-links">
+                <a href="https://huggingface.co/datasets/nvidia/AeroZoo">Dataset (Hugging Face)</a>
+                <a href="https://arxiv.org/abs/2611.17152">Paper (arXiv)</a>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </article>
 
-
-
-            <!-- Project Text Right -->
-      <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-        <div class="col-lg-6">
-          <img src="img/projects/skateboard.jpg" class="img-fluid" alt="">
-          <!--<img class="img-fluid" src="img/demo-image-01.jpg" alt="">-->
-        </div>
-        <div class="col-lg-6">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-left">
-                <h4 class="text-white">Electric Vehicles</h4>
-                <p class="mb-0 text-white-50">I've had lots of fun building electric skateboards and bikes for myself over the years! Check out this <a href="https://youtu.be/pfMuNKttd80">video</a> of my electric skateboard! These days, I use my homemade electric bike to commute to and from lab when the weather's nice!</p>
-
-                <!-- <p class="mb-0 text-white-50">A few examples of my <a href="https://blog.cfoyer.com/2018/05/11/tricopter-3.html">aerospace projects</a>, including personal projects and my experience co-founding <a href="https://engineering.wustl.edu/news/Pages/WashU-teams-The-Wrighton-Flyer-drone-places-high-in-first-competition.aspx">Washington University's AIAA Design/Build/Fly</a> competition team.</p> -->
-                <hr class="d-none d-lg-block mb-0 ml-0">
+          <article class="card">
+            <a class="card-media" href="img/work/mesh-bcs.png" target="_blank" rel="noopener">
+              <img src="img/work/mesh-bcs.png" alt="Variable boundary-condition PDE example showing exact solution against geometry-only, global BC, and per-boundary BC models" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>PhysicsNeMo-Mesh</h3>
+                <span class="venue">arXiv 2026 &middot; Open source</span>
+              </div>
+              <p>
+                A dimensionally generic, differentiable, GPU-accelerated mesh library in PyTorch built on
+                <a href="https://github.com/pytorch/tensordict">TensorDict</a> and
+                <a href="https://github.com/NVIDIA/warp">Warp</a>, storing full
+                <code>DomainMesh</code> boundary-value problems alongside mesh topology and tensor
+                fields. On one NVIDIA GB200 GPU, operations on a 17.7M-triangle
+                <a href="https://arxiv.org/abs/2408.11969">DrivAerML</a> car surface run
+                6.2-1,068x faster than 72-thread CPU VTK, case loading is 8.0-88x faster, and pipelined
+                on-the-fly GPU preprocessing adds ~2.1% training overhead.
+              </p>
+              <p class="card-meta">With Corey Adams, Negin Sobhani, and Sanjay Choudhry</p>
+              <div class="card-links">
+                <a href="https://arxiv.org/abs/2610.39072">Paper (arXiv)</a>
+                <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/mesh">Code</a>
+                <a href="https://docs.nvidia.com/physicsnemo/latest/user-guide/mesh.html">User Guide</a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
+    </section>
 
-            <!-- Project Text Left -->
-      <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-        <div class="col-lg-6">
-          <img class="img-fluid" src="img/projects/rc.jpg" alt="">
+    <!-- Open-Source Software -->
+    <section id="software" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Open-Source Software</h2>
+          <p class="sec-sub">Libraries I maintain or created for PyTorch, physics-AI, and aircraft design</p>
         </div>
-        <div class="col-lg-6 order-lg-first">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-right">
-                <h4 class="text-white">RC Airplanes</a> </h4>
-                <p class="mb-0 text-white-50">Radio-controlled airplanes serve as excellent rapid prototyping testbeds for new ideas in aerodynamics and avionics! They're also so much fun to fly - check out this <a href="https://youtu.be/4ierQAWdZao">video</a> of me flying a new airplane!</p>
-                <hr class="d-none d-lg-block mb-0 mr-0">
+
+        <div class="oss-grid">
+          <article class="oss-card">
+            <div class="oss-head">
+              <h3>PyTorch TensorDict</h3>
+              <span class="stat-tag">~1.9M downloads / mo</span>
+            </div>
+            <p>
+              Lead maintainer and release manager of <code>pytorch/tensordict</code> (created by
+              <a href="https://github.com/vmoens">Vincent Moens</a>), one of the nine PyTorch Domains
+              libraries. A core tensor container underneath TorchRL, Isaac Lab (via <code>rsl_rl</code>),
+              NeMo-RL, <code>verl</code>, and PhysicsNeMo-Mesh. Release <code>v0.15.0</code> delivered a
+              1.77x geometric-mean speedup across 177 microbenchmarks, including 5.7x faster key access.
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/pytorch/tensordict">GitHub</a>
+              <a href="https://docs.pytorch.org/tensordict/">Docs</a>
+            </div>
+          </article>
+
+          <article class="oss-card">
+            <div class="oss-head">
+              <h3>PhysicsNeMo &amp; PhysicsNeMo-CFD</h3>
+              <span class="stat-tag">Apache 2.0</span>
+            </div>
+            <p>
+              Core contributor to NVIDIA's open-source physics-AI framework. Built
+              <code>physicsnemo.mesh</code>, <code>physicsnemo.models.globe</code>, and
+              <code>physicsnemo.experimental.models.isla</code>, and co-led the open-source release of
+              PhysicsNeMo-CFD (benchmarking, ML-initialized transient CFD, and adjoint workflows).
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/NVIDIA/physicsnemo">PhysicsNeMo</a>
+              <a href="https://github.com/NVIDIA/physicsnemo-cfd">PhysicsNeMo-CFD</a>
+            </div>
+          </article>
+
+          <article class="oss-card">
+            <div class="oss-head">
+              <h3>AeroSandbox</h3>
+              <span class="stat-tag">3.0M+ downloads &middot; 1.4k stars</span>
+            </div>
+            <div class="oss-thumb dark-bg">
+              <img src="img/work/aerosandbox-vlm.png" alt="AeroSandbox 3D vortex lattice aerodynamic analysis of a wing and tail with control surfaces" loading="lazy">
+            </div>
+            <p>
+              Differentiable engineering design optimization framework in Python with end-to-end
+              aerospace geometry, CAD interfaces, physics models, and automatic differentiation for
+              nonlinear optimization with thousands of variables and constraints.
+            </p>
+            <div class="oss-links">
+              <a href="https://peterdsharpe.github.io/AeroSandbox/">Docs &amp; Website</a>
+              <a href="https://github.com/peterdsharpe/AeroSandbox">GitHub</a>
+              <a href="https://arc.aiaa.org/doi/abs/10.2514/6.2022-3937">Paper</a>
+            </div>
+          </article>
+
+          <article class="oss-card">
+            <div class="oss-head">
+              <h3>NeuralFoil</h3>
+              <span class="stat-tag">~1.4M downloads &middot; 510 stars</span>
+            </div>
+            <div class="oss-thumb">
+              <img src="img/work/neuralfoil-kulfan.png" alt="NeuralFoil 18-parameter Kulfan CST airfoil shape parameterization modes" loading="lazy">
+            </div>
+            <p>
+              Physics-informed airfoil aerodynamics solver in pure NumPy. Computes viscous, compressible
+              airfoil aerodynamics with control-surface deflections across 360&deg; angle of attack,
+              30-1,000x faster than traditional solvers at matched accuracy. Also see
+              <a href="https://github.com/peterdsharpe/Vortax">Vortax</a> (3D boundary-element fluid
+              simulation in JAX).
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/peterdsharpe/NeuralFoil">GitHub</a>
+              <a href="https://arxiv.org/abs/2503.16323">Paper (arXiv)</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications & Patents -->
+    <section id="publications" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Selected Publications &amp; Patents</h2>
+          <p class="sec-sub"><a href="https://scholar.google.com/citations?user=2nHAAw8AAAAJ">Full list on Google Scholar</a></p>
+        </div>
+
+        <ol class="pub-list">
+          <li class="pub-item">
+            <span class="pub-year">2026</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2511.15856">GLOBE: Accurate Surrogates for Boundary-Driven PDEs via Domain-Inspired Architectures and Equivariance</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong></div>
+              <div class="pub-venue">NeurIPS 2026 &middot; arXiv:2511.15856</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2026</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2611.17141">ISLA: A Coordinate-Free, Measure-Weighted Transformer for Boundary-Driven PDEs</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong></div>
+              <div class="pub-venue">arXiv:2611.17141</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2026</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2611.17152">AeroZoo: A Benchmark of Well-Posed Flow Problems for Foundation Models of Aerodynamics</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong>*, Carmelo Gonzales*, Corey Adams, Mohammadmehdi Ataei, Sanjay Choudhry (*equal contribution)</div>
+              <div class="pub-venue">arXiv:2611.17152 &middot; <a href="https://huggingface.co/datasets/nvidia/AeroZoo">Hugging Face dataset</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2026</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2610.39072">PhysicsNeMo-Mesh: GPU-Native Meshes and Simulation Cases for Physics AI</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong>, Corey Adams, Negin Sobhani, Sanjay Choudhry</div>
+              <div class="pub-venue">arXiv:2610.39072</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2026</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2605.19565">HiLiftAeroML: A High-Fidelity Computational Fluid Dynamics Dataset for High-Lift Aircraft Aerodynamics</a>
+              <div class="pub-authors">Neil Ashton, Adam Clark, Konrad Goc, Liam Heidt, Christopher Ivey, Rahul Agrawal, Sanjeeb T. Bose, Corey Adams, <strong>Peter Sharpe</strong>, et al.</div>
+              <div class="pub-venue">arXiv:2605.19565</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2507.23186">NaN-Propagation: A Novel Method for Sparsity Detection in Black-Box Computational Functions</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong></div>
+              <div class="pub-venue">arXiv:2507.23186</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2503.15766">Accelerating Transient CFD through Machine Learning-Based Flow Initialization</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong> et al.</div>
+              <div class="pub-venue">arXiv:2503.15766 (5-13x speedup in transient CFD convergence)</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <a class="pub-title" href="https://arxiv.org/abs/2503.16323">NeuralFoil: An Airfoil Aerodynamics Analysis Tool using Physics-Informed Machine Learning</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong>, R. John Hansman</div>
+              <div class="pub-venue">arXiv:2503.16323</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2024</span>
+            <div>
+              <a class="pub-title" href="https://dspace.mit.edu/handle/1721.1/157809">Accelerating Practical Engineering Design Optimization with Computational Graph Transformations</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong></div>
+              <div class="pub-venue">Ph.D. Thesis, Massachusetts Institute of Technology (MIT AeroAstro)</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2023</span>
+            <div>
+              <a class="pub-title" href="https://patents.google.com/patent/US11593534B2/en">Propeller Design Systems and Methods</a>
+              <div class="pub-authors"><strong>Peter Sharpe</strong> et al.</div>
+              <div class="pub-venue">U.S. Patent 11,593,534 (international application WO 2021/045931)</div>
+            </div>
+          </li>
+        </ol>
+
+        <details class="more-pubs">
+          <summary>Earlier &amp; co-authored publications (2018-2025)</summary>
+          <ol class="pub-list">
+            <li class="pub-item">
+              <span class="pub-year">2025</span>
+              <div>
+                <a class="pub-title" href="https://arxiv.org/abs/2507.10747">A Benchmarking Framework for AI Models in Automotive Aerodynamics</a>
+                <div class="pub-authors">Kaustubh Tangsali, Rishikesh Ranade, Mohammad Amin Nabian, Alexey Kamenev, <strong>Peter Sharpe</strong>, et al.</div>
+                <div class="pub-venue">NeurIPS 2025, Machine Learning and the Physical Sciences Workshop</div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-            <!-- Project Text Right -->
-      <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-        <div class="col-lg-6">
-          <img src="img/projects/glider2.jpg" class="img-fluid" alt="">
-          <!--<img class="img-fluid" src="img/demo-image-01.jpg" alt="">-->
-        </div>
-        <div class="col-lg-6">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-left">
-                <h4 class="text-white">Learning to Fly</h4>
-                <p class="mb-0 text-white-50">Recently, I've started working on obtaining my glider pilot's license! </p>
-
-                <!-- <p class="mb-0 text-white-50">A few examples of my <a href="https://blog.cfoyer.com/2018/05/11/tricopter-3.html">aerospace projects</a>, including personal projects and my experience co-founding <a href="https://engineering.wustl.edu/news/Pages/WashU-teams-The-Wrighton-Flyer-drone-places-high-in-first-competition.aspx">Washington University's AIAA Design/Build/Fly</a> competition team.</p> -->
-                <hr class="d-none d-lg-block mb-0 ml-0">
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2025</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/10.2514/1.A36168">End-to-End Differentiable Model for Optimization of Rocket-Powered Vehicles Including Plume Radiant Emission</a>
+                <div class="pub-authors">Kelly Mathesius, <strong>Peter Sharpe</strong>, R. John Hansman</div>
+                <div class="pub-venue">AIAA Journal of Spacecraft and Rockets</div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-            <!-- Project Text Left -->
-      <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-        <div class="col-lg-6">
-          <img class="img-fluid" src="img/projects/goose-painting2.jpg" alt="">
-        </div>
-        <div class="col-lg-6 order-lg-first">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-right">
-                <h4 class="text-white">Other Hobbies</h4>
-                <p class="mb-0 text-white-50">This website wouldn't be complete without at least one non-engineering project! When I'm not building things, I enjoy rock climbing, making music, sailing, and cycling. I've also been painting lately - check out this goose I painted!</a></p>
-                <hr class="d-none d-lg-block mb-0 mr-0">
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2025</span>
+              <div>
+                <a class="pub-title" href="https://doi.org/10.3390/jmse13101998">Reducing Aerodynamic Interference Through Layout Optimization of Symmetrically Cambered Wingsails</a>
+                <div class="pub-authors">Stephan van Reen, Jianfeng Lin, Jiqiang Niu, <strong>Peter Sharpe</strong>, et al.</div>
+                <div class="pub-venue">Journal of Marine Science and Engineering</div>
               </div>
-            </div>
-          </div>
-        </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2024</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/10.2514/6.2024-1306">Physics-Informed Regression and Uncertainty Quantification of Aircraft Performance from Minimal Flight Data</a>
+                <div class="pub-authors"><strong>Peter Sharpe</strong>, R. John Hansman</div>
+                <div class="pub-venue">AIAA SciTech 2024</div>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2023</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/abs/10.2514/6.2023-3951">Tailerons for Aeroelastic Stability and Control of Flexible Wings</a>
+                <div class="pub-authors"><strong>Peter Sharpe</strong>, F. Demet Ulker, Mark Drela</div>
+                <div class="pub-venue">AIAA Aviation 2023 &middot; <a href="https://youtu.be/5o0JoXeiw8A">video</a></div>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2022</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/abs/10.2514/6.2022-3937">Core Components of an Optimization Framework for Engineering Systems based on Automatic Differentiation</a>
+                <div class="pub-authors"><strong>Peter Sharpe</strong>, R. John Hansman</div>
+                <div class="pub-venue">AIAA Aviation 2022</div>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2021</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/abs/10.2514/6.2021-2451">An Optimization Approach to Mapping the Feasible Mission Space of a High-Altitude Long-Endurance Solar Aircraft</a>
+                <div class="pub-authors"><strong>Peter Sharpe</strong> et al.</div>
+                <div class="pub-venue">AIAA Aviation 2021</div>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2019</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/abs/10.2514/6.2019-3691">Numerical Analysis of Propeller-Wing Interaction in Aircraft with Distributed Electric Propulsion</a>
+                <div class="pub-authors"><strong>Peter Sharpe</strong>, Ramesh K. Agarwal</div>
+                <div class="pub-venue">AIAA Aviation 2019</div>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2019</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/abs/10.2514/6.2019-1091">Conceptual and Numerical Analysis of Active Wingtip Vortex Cancellation in Propeller-Driven Electric Aircraft</a>
+                <div class="pub-authors"><strong>Peter Sharpe</strong>, Ramesh K. Agarwal</div>
+                <div class="pub-venue">AIAA SciTech 2019</div>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2018</span>
+              <div>
+                <a class="pub-title" href="https://arc.aiaa.org/doi/abs/10.2514/6.2018-4183">Helical Droplet Heat Exchanger: A Novel Thermal Management Device</a>
+                <div class="pub-authors">William P. Flaherty, Ryan Fontaine, <strong>Peter Sharpe</strong></div>
+                <div class="pub-venue">AIAA Aviation 2018</div>
+              </div>
+            </li>
+          </ol>
+        </details>
       </div>
-      
-      <!-- Project Three Row -->
-      <!-- <div class="row justify-content-center no-gutters">
-        <div class="col-lg-12 w-100">
-            <div  class="text-center bg-black w-100">
-                <img src="img/projects/longboard.jpg" class="img-fluid w-100" alt="">
-            </div>
-            <div class="bg-black text-center project">
-              <div class="d-flex h-100">
-                <div class="project-text w-100 my-auto text-center text-lg-left" >
-                  <h4 class="text-white">Mechanical Design</h4>
-                  <p class="mb-0 text-white-50">3D design is the cornerstone of most of my projects and the main building block for FEA, CFD, and thermal analysis. 
-                  <br>As a trained mechanical engineer, I have had the chance to use many of the tools currently used in industry to both design and fabricate my projects from the ground up.</p>
-                  <hr class="d-none d-lg-block mb-0 ml-0">
+    </section>
+
+    <!-- Background & Honors -->
+    <section id="background" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Background &amp; Honors</h2>
+        </div>
+
+        <div class="bg-grid">
+          <div class="bg-col">
+            <h3>Experience &amp; Education</h3>
+            <ul class="exp-list">
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">NVIDIA (PhysicsNeMo)</span>
+                  <span class="exp-date">2024 - Present</span>
                 </div>
-              </div>
-            </div>
+                <div class="exp-desc">Senior Scientific Machine Learning Software Engineer. Neural PDE surrogates, equivariant architectures, CFD benchmarks, and GPU mesh infrastructure.</div>
+              </li>
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">Pasteur Labs</span>
+                  <span class="exp-date">2024</span>
+                </div>
+                <div class="exp-desc">Scientific Machine Learning Research Engineer. Mesh-based GNNs and Boundary Element Graph Networks in JAX.</div>
+              </li>
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">Massachusetts Institute of Technology (MIT)</span>
+                  <span class="exp-date">2019 - 2024</span>
+                </div>
+                <div class="exp-desc">
+                  Ph.D. in Computational Science and Engineering (AeroAstro; thesis on engineering design optimization with computational graph transformations) &amp; S.M. in Aeronautics and Astronautics. Head TA for senior aircraft design &amp; build capstones (16.82 / 16.821).
+                </div>
+              </li>
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">Earlier Engineering &amp; Consulting</span>
+                  <span class="exp-date">2016 - 2024</span>
+                </div>
+                <div class="exp-desc">
+                  Optimization and aerodynamic design with Beta Technologies, Commonwealth Fusion Systems (tokamak reactor sizing &amp; HTS magnet tape optimization), Electra.aero &amp; Harvard-MIT (<a href="https://youtu.be/aZKSVf_AK-g">Dawn One</a> stratospheric solar aircraft), MIT Lincoln Laboratory, SpaceX, and NASA JPL.
+                </div>
+              </li>
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">Washington University in St. Louis</span>
+                  <span class="exp-date">2014 - 2018</span>
+                </div>
+                <div class="exp-desc">B.S. in Mechanical Engineering (minors in Aerospace Engineering, Robotics, and Mechatronics). Founder and Chief Engineer, WashU Design/Build/Fly.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-col">
+            <h3>Selected Honors &amp; Recognition</h3>
+            <ul class="exp-list">
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">R&amp;D 100 Award</span>
+                  <span class="exp-date">2022</span>
+                </div>
+                <div class="exp-desc">Team award for <a href="https://www.ll.mit.edu/news/six-lincoln-laboratory-inventions-win-rd-100-awards">low-noise toroidal propeller design at MIT Lincoln Laboratory</a> (U.S. Patent 11,593,534).</div>
+              </li>
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">NDSEG Fellowship</span>
+                  <span class="exp-date">2019</span>
+                </div>
+                <div class="exp-desc">U.S. Department of Defense National Defense Science and Engineering Graduate Fellow (one of 16 recipients nationally in AeroAstro).</div>
+              </li>
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">NSF GRFP Winner</span>
+                  <span class="exp-date">2019</span>
+                </div>
+                <div class="exp-desc">National Science Foundation Graduate Research Fellowship Program.</div>
+              </li>
+              <li>
+                <div class="exp-row">
+                  <span class="exp-org">Linda Kral Prize</span>
+                  <span class="exp-date">2018</span>
+                </div>
+                <div class="exp-desc">Outstanding accomplishments in Aerospace Engineering, Washington University in St. Louis.</div>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div> -->
-      <br>
-      <div class=row justify-content-center no_gutters">
-        <div class="col-lg-12 w-100">
-          <div class="row justify-content-center">
-            <h2 class="text-black mb-4">Engineer on!</h2>
-          </div>
-          <div class="row justify-content-center">
-            <div class="text-center bg-black w-50">
-              <img src="img/projects/cutting2.jpg" class="img-fluid w-100" alt="">
-            </div>
-          </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Signup Section -->
+    <!-- Earlier builds & outside research -->
+    <section id="beyond" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Hardware &amp; Outside Research</h2>
+          <p class="sec-sub">Aircraft builds, flying, and a few non-PDE hobbies</p>
+        </div>
 
-<!--   <section id="signup" class="signup-section">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-10 col-lg-8 mx-auto text-center">
+        <div class="beyond-grid">
+          <article class="beyond-card">
+            <img src="img/projects/firefly.jpg" alt="Project Firefly Mach 0.8 rocket-powered autonomous micro-UAV render" loading="lazy">
+            <div class="pad">
+              <h3><a href="https://www.popularmechanics.com/military/aviation/a13938789/mit-developing-mach-08-rocket-drone-for-the-air-force/">Project Firefly</a></h3>
+              <p>Led multidisciplinary design optimization, aerodynamics, and integration for a Mach 0.8 rocket-powered autonomous micro-UAV at MIT, extending projected range from 60 km to 340 km.</p>
+            </div>
+          </article>
 
-          <i class="far fa-paper-plane fa-2x mb-2 text-white"></i>
-          <h2 class="text-white mb-5">Subscribe to receive updates!</h2>
+          <article class="beyond-card">
+            <img src="img/projects/glider2.jpg" alt="Peter Sharpe sitting in the cockpit of an ASK 21 sailplane glider" loading="lazy">
+            <div class="pad">
+              <h3>Gliders &amp; RC Aircraft</h3>
+              <p>Glider flying, custom RC aircraft testbeds, and piloting for MIT and WashU in the <a href="https://youtu.be/ARXdr8wy63M">AIAA Design/Build/Fly</a> competition (2017-2024).</p>
+            </div>
+          </article>
 
-          <form class="form-inline d-flex">
-            <input type="email" class="form-control flex-fill mr-0 mr-sm-2 mb-3 mb-sm-0" id="inputEmail" placeholder="Enter email address...">
-            <button type="submit" class="btn btn-primary mx-auto">Subscribe</button>
-          </form>
-
+          <article class="beyond-card">
+            <img src="img/projects/goose-painting2.jpg" alt="Watercolor painting of a Canada goose in a meadow beside a paint palette" loading="lazy">
+            <div class="pad">
+              <h3>Beyond Engineering</h3>
+              <p>Outside of research, I enjoy rock climbing, sailing, cycling, making music, and the occasional watercolor goose. If it involves math or physics, I'm probably interested in it.</p>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section> -->
-  
+    </section>
+  </main>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact-section bg-black">
-    <div class="container">
-      <div class="row justify-content-center">
-        <h2 class="text-white mb-4">Contact</h2>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Peter Sharpe &middot; Greater Boston, MA</span>
+      <div class="footer-links">
+        <a href="mailto:peterdsharpe@gmail.com">peterdsharpe@gmail.com</a>
+        <a href="https://scholar.google.com/citations?user=2nHAAw8AAAAJ">Scholar</a>
+        <a href="https://github.com/peterdsharpe">GitHub</a>
+        <a href="https://www.linkedin.com/in/peterdsharpe/">LinkedIn</a>
+        <a href="https://huggingface.co/peterdsharpe">Hugging Face</a>
+        <a href="https://orcid.org/0000-0001-9899-9171">ORCID</a>
       </div>
-    </div>
-    <div class="container">
-
-      <div class="row justify-content-center">
-
-        <div class="col-md-4 mb-3 mb-md-0">
-          <div class="card py-4 h-100">
-            <div class="card-body text-center">
-              <i class="fas fa-map-marked-alt text-primary mb-2"></i>
-              <h4 class="text-uppercase m-0">Address</h4>
-              <hr class="my-4">
-              <div class="small text-black-50">
-                MIT Department of Aeronautics and Astronautics (33-207)<br>
-                77 Massachusetts Avenue<br>
-                Cambridge, Massachusetts 02139<br>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-3 mb-md-0">
-          <div class="card py-4 h-100">
-            <div class="card-body text-center">
-              <i class="fas fa-envelope text-primary mb-2"></i>
-              <h4 class="text-uppercase m-0">Email</h4>
-              <hr class="my-4">
-              <div class="small text-black-50">
-                <a> peterdsharpe at gmail </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-<!--         <div class="col-md-4 mb-3 mb-md-0">
-          <div class="card py-4 h-100">
-            <div class="card-body text-center">
-              <i class="fas fa-mobile-alt text-primary mb-2"></i>
-              <h4 class="text-uppercase m-0">Phone</h4>
-              <hr class="my-4">
-              <div class="small text-black-50">+1 (816) 419-6150</div>
-            </div>
-          </div>
-        </div>
-      </div> -->
-
-    </div>
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="social d-flex justify-content-center">
-          <a href="https://www.linkedin.com/in/peter-sharpe-5b8a0b119/" class="mx-2">
-            <i class="fab fa-linkedin"></i>
-          </a>`
-          <a href="https://github.com/peterdsharpe/" class="mx-2">
-            <i class="fab fa-github"></i>
-          </a>
-      </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-black small text-center text-white-50">
-    <div class="container">
-      Copyright &copy; Peter Sharpe 2019
     </div>
   </footer>
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Plugin JavaScript -->
-  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-  <!-- Custom scripts for this template -->
-  <script src="js/grayscale.min.js"></script>
-
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      function currentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        if (attr) return attr;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      btn.addEventListener("click", function () {
+        var next = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("ps-theme", next); } catch (e) {}
+      });
+    })();
+  </script>
 </body>
-
 </html>

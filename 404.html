@@ -1,87 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-116335955-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-116335955-1');
-    </script>
-
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
-  
-  <meta property="og:url" content="//peterdsharpe.github.io/" />
-  <meta property="og:title" content="Peter Sharpe - Website" />
-  <meta property="og:description" content="Access to my online resume and updates on my various projects." />
-  <meta property="og:image" content="img/metathumbnail.png" />
-
-  <title>Peter Sharpe</title>
-
-  <!-- Bootstrap core CSS -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Custom fonts for this template -->
-  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
-
-  <!-- Custom styles for this template -->
-  <link href="css/grayscale.css" rel="stylesheet">
-  
-  <!-- Website Icon -->
-  <link rel="icon" href="Favicon.jpg">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - Peter Sharpe</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-
-<body id="page-top">
-
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand js-scroll-trigger" href="index.html">Peter Sharpe</a>
-      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-        Menu
-        <i class="fas fa-bars"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav ml-auto">
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Header -->
-  <header class="masthead">
-    <div class="container d-flex h-100 align-items-center">
-      <div class="mx-auto text-center">
-        <h1 class="mx-auto my-0 text-uppercase">Whoops! File not found (404)!</h1>
-        <h2 class="text-white-50 mx-auto mt-2 mb-4">Sorry about that - my website is still under construction! Hopefully I'll get around to fixing this soon! <br><br> -Peter</h2>
-		
-        <a href="index.html" class="btn btn-primary js-scroll-trigger">Go back to the homepage</a>
-      </div>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">Peter Sharpe</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#research">Research</a>
+        <a href="/#software">Software</a>
+        <a href="/#publications">Publications</a>
+        <a href="/#background">Background</a>
+      </nav>
     </div>
   </header>
-
-  <!-- About Section -->
-
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Plugin JavaScript -->
-  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-  <!-- Custom scripts for this template -->
-  <script src="js/grayscale.min.js"></script>
-
+  <main class="notfound">
+    <div class="notfound-box">
+      <div class="notfound-code">404</div>
+      <h1>Page not found</h1>
+      <p>That link doesn't exist here. Head back to the homepage to see current research, software, and publications.</p>
+      <a class="pill-link primary" href="/">Back to homepage</a>
+    </div>
+  </main>
 </body>
-
 </html>
