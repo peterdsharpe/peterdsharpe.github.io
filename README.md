@@ -19,4 +19,4 @@ node scripts/check_with_xfoil.mjs       # check the drag savings with XFOIL, whi
 
 ## Licenses
 
-My code is under the [MIT License](LICENSE). The text and photographs are mine. The flow cases in `data/flow/` and the pictures in `img/isla/` and `img/zoo/` come from AeroZoo (NVIDIA, CC BY 4.0). The typeface is Hanken Grotesk, under the [SIL Open Font License](fonts/OFL.txt).
+My code is under the [MIT License](LICENSE). The text and photographs are mine. The flow cases in `data/flow/` and the pictures in `img/isla/` and `img/zoo/` come from [AeroZoo](https://huggingface.co/datasets/nvidia/AeroZoo) (NVIDIA, CC BY 4.0). The cars in `img/isla/` and `img/work/mesh.webp` are adapted from [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml) and shared under the same license, CC BY-SA 4.0. The typeface is Hanken Grotesk, under the [SIL Open Font License](fonts/OFL.txt).

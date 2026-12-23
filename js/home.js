@@ -25,8 +25,8 @@ setPaused(still);
 // passes. The jackalope is mirrored because its face is on the far side.
 const CASES = [
   { slug: 'jackalope', name: 'Jackalope', text: 'in a sphere of air, at a Reynolds number of 14,000.', what: 'a jackalope', yaw: 0.45, pitch: 0.1, bar: [-1.2, 1.2], ticks: ['≤ −1.2', '0', '1.2'], mirror: true },
-  { slug: 'crescent', name: 'Crescent', text: 'where a slow and a fast stream meet, at a Reynolds number of 17,000.', what: 'a crescent', yaw: 0.45, pitch: 0.12, bar: [0, 4.6], ticks: ['≤ 0', '2.3', '≥ 4.6'] },
-  { slug: 'duct', name: 'Blob', text: 'inside a duct, at a Reynolds number of 2,300.', what: 'a blob in a duct', yaw: 0.45, pitch: 0.1, bar: [7, 10], ticks: ['7', '8.5', '≥ 10'] },
+  { slug: 'crescent', name: 'Crescent', text: 'where a slow and a fast stream meet, at a Reynolds number of 17,000. Pressures are relative to the outlet.', what: 'a crescent', yaw: 0.45, pitch: 0.12, bar: [0, 4.6], ticks: ['≤ 0', '2.3', '≥ 4.6'] },
+  { slug: 'duct', name: 'Blob', text: 'in a duct that narrows downstream, at a Reynolds number of 2,300. Pressures are relative to the outlet.', what: 'a blob in a duct', yaw: 0.45, pitch: 0.1, bar: [7, 10], ticks: ['7', '8.5', '≥ 10'] },
   { slug: 'beads', name: 'Beads', text: 'in an open box, at a Reynolds number of 22 million.', what: 'a branching string of beads', yaw: 0.45, pitch: 0.12, bar: [-1.2, 1.2], ticks: ['≤ −1.2', '0', '1.2'] },
 ];
 function caption({ name, text, what, ticks }) {
@@ -69,21 +69,35 @@ async function hero() {
 const start = () => hero().catch((e) => { console.info('Flow figure off:', e.message); noFlow(true); });
 start();
 
-// ---- ISLA against the solver: one divider for all panels, moved by pointing at any of them ----
+// ---- ISLA against the solver: one line through the car and all seven enclosures, moved by pointing at any of them ----
 {
   const box = $('compare'), slider = $('divider');
-  const set = () => box.style.setProperty('--at', `${slider.value}%`);
+  const put = (percent) => box.style.setProperty('--at', `${percent}%`);
+  let sweep = null, from = [0, 0]; // where a finger went down: up or down from there scrolls the page, and only sideways moves the line
+  const set = () => { sweep?.cancel(); sweep = null; put(slider.value); };
   const follow = (e) => {
-    const r = e.target.closest('.compare figure > div')?.getBoundingClientRect();
+    const r = e.target.closest('.pane')?.getBoundingClientRect();
     if (!r) return;
     slider.value = (100 * (e.clientX - r.left)) / r.width;
     set();
   };
-  let from = [0, 0]; // where a finger went down: up or down from there scrolls the page, and only sideways moves the line
   slider.addEventListener('input', set);
   box.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
   box.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || Math.abs(e.clientX - from[0]) > 4 + Math.abs(e.clientY - from[1])) follow(e); });
   box.addEventListener('click', follow);
+
+  // Once, when the car comes into view, the line sweeps over it, so that nobody has to guess that it moves.
+  if (!still && window.CSS?.registerProperty) {
+    const ease = 'cubic-bezier(0.5, 0, 0.3, 1)';
+    put(94);
+    new IntersectionObserver(([e], observer) => {
+      if (!e.isIntersecting) return;
+      observer.disconnect();
+      if (slider.value !== '50') return; // it was moved already
+      put(50);
+      sweep = box.animate([{ '--at': '94%', easing: ease }, { '--at': '6%', offset: 0.55, easing: ease }, { '--at': '50%' }], { duration: 3200, delay: 200, fill: 'backwards' });
+    }, { threshold: 0.7 }).observe($('car'));
+  }
 }
 
 // ---- airfoil ----

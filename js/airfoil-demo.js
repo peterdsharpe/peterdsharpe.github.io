@@ -1,6 +1,6 @@
 // The airfoil section: a shape the visitor can pull on, analyzed by NeuralFoil at every frame. The network gives the forces
 // and the boundary layer; the panel method (panel.js) turns them into the flow outside; airfoil-flow.js draws it.
-import { animate } from './gl.js';
+import { animate, fit } from './gl.js';
 import { loadNeuralFoil } from './neuralfoil.js';
 import { PRESETS, coords, surfaceY, drag, constrain } from './airfoil.js';
 import { PanelMethod } from './panel.js';
@@ -31,6 +31,7 @@ export async function startAirfoil(root, { still, background, weights }) {
     const canvas = $('gl');
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); flow = null; root.classList.add('no-picture'); loop?.request(); });
     canvas.addEventListener('webglcontextrestored', async () => { canvas.replaceWith(canvas.cloneNode()); await startPicture(); resize(); });
+    fit(canvas, Math.min(devicePixelRatio, 2));
     try { flow = await AirfoilFlow.create(canvas, background, innerWidth < 700 ? 500 : 1700); } catch (e) { console.info('Airfoil flow picture off:', e.message); }
     root.classList.toggle('no-picture', !flow);
   }
@@ -65,7 +66,7 @@ export async function startAirfoil(root, { still, background, weights }) {
     chord = Math.min(0.8 * room.width, 1.45 * h);
     const left = x + (room.width - chord) / 2 + 0.25 * chord, up = 0.47 * h;
     view = [-left / chord, -(h - up) / chord, (w - left) / chord, up / chord];
-    for (const c of [$('gl'), ink]) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    for (const c of [$('gl'), ink]) fit(c, dpr);
     flow?.setView(view);
     newPoint = true;
     frame(0, 0); // at once, because a new size leaves the canvases blank
@@ -79,7 +80,7 @@ export async function startAirfoil(root, { still, background, weights }) {
       if (newShape) panel.setShape(shape);
       const outer = panel.solve(alpha, result.sure ? result : null);
       flow?.setSolution(outer, alpha);
-      result.agrees = Math.abs(outer.CL - result.CL) < 0.1;
+      result.agrees = Math.abs(outer.CL - result.CL) < 0.15 * Math.max(1, Math.abs(result.CL));
       result.wake = outer.wakePoints;
       newPolar ||= newShape;
       newShape = newPoint = false;
@@ -171,14 +172,13 @@ export async function startAirfoil(root, { still, background, weights }) {
   }
 
   // ---- actions ----
-  const cancel = () => { if (job) { job = null; say(''); } $('optimize').disabled = false; };
+  const cancel = () => { job = null; say(''); $('optimize').disabled = false; }; // what the last search said holds only for its own angle and speed
   function choose(id) {
     cancel();
     preset = PRESETS.find((p) => p.id === id);
     shape = preset.shape; ghost = null; newShape = true;
     for (const c of ['was-a', 'was-b']) $(c).setAttribute('d', '');
     $('preset').value = id;
-    say('');
     loop.request();
   }
   const setAlpha = (value) => { alpha = value; $('alpha').value = value; newPoint = true; };
@@ -243,7 +243,6 @@ export async function startAirfoil(root, { still, background, weights }) {
     grab = { ...at, id: e.pointerId, shape, dx: sx - px, dy: sy - py };
     ink.setPointerCapture(e.pointerId);
     root.classList.add('is-used');
-    say('');
     loop.request();
   });
   const release = () => { if (grab) { grab = null; newPolar = true; loop.request(); } };

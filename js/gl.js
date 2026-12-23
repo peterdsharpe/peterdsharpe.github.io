@@ -27,6 +27,16 @@ export async function program(gl, vs, fs, feedback) {
   return { p, u, a: (name) => gl.getAttribLocation(p, name) };
 }
 
+/**
+ * Gives a canvas as many pixels as its box holds, at `dpr` pixels per CSS pixel. Any change of size makes the browser allocate
+ * all of its buffers again, which can take 50 ms, so this comes before getContext() and changes only what differs.
+ */
+export function fit(canvas, dpr) {
+  const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+  if (canvas.width !== w) canvas.width = w;
+  if (canvas.height !== h) canvas.height = h;
+}
+
 /** Color stops [[position, 'rrggbb'], ...] as `n` RGB8 texels. */
 export function ramp(stops, n = 256) {
   const rgb = stops.map(([t, h]) => [t, [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16))]);

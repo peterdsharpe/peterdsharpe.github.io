@@ -1,7 +1,7 @@
 // The hero figure: one AeroZoo sample, drawn live. The body is the sample's own surface mesh at full resolution, colored
 // by its pressure coefficient. The lines are streamlines of its time-mean velocity, and the light that runs along each one
 // moves at the local flow speed, because every point carries its true transit time.
-import { program, rampTexture, fetchGz, animate, PRESSURE, SPEED } from './gl.js';
+import { program, fit, rampTexture, fetchGz, animate, PRESSURE, SPEED } from './gl.js';
 
 const FOV = (26 * Math.PI) / 180;
 const RATE = 0.62; // body lengths per second at the inlet speed
@@ -126,6 +126,7 @@ function ribbons(head, get) {
 export class FlowView {
   /** `frame()` gives the CSS-pixel box, relative to the canvas, where the body belongs, and the side where text needs quiet. */
   static async create(canvas, options) {
+    fit(canvas, Math.min(devicePixelRatio, 2));
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
     if (!gl) throw new Error('no WebGL2 on a GPU'); // the page then shows a still
     const [body, line] = await Promise.all([program(gl, BODY_VS, BODY_FS), program(gl, LINE_VS, LINE_FS)]);
@@ -139,8 +140,8 @@ export class FlowView {
     this.speed = rampTexture(gl, SPEED);
     this.loop = animate(canvas, (dt, ms) => this.tick(dt, ms));
     this.pointer();
-    new ResizeObserver(() => this.resize()).observe(canvas);
     this.resize();
+    new ResizeObserver(() => this.resize()).observe(canvas);
   }
 
   /** Fits the canvas to its box and the display's pixels, then draws at once, because a new size leaves it blank. */
@@ -149,7 +150,7 @@ export class FlowView {
     this.ratio = devicePixelRatio;
     this.dpr = Math.min(this.ratio, 2) * this.scale;
     this.w = canvas.clientWidth; this.h = canvas.clientHeight;
-    canvas.width = Math.round(this.w * this.dpr); canvas.height = Math.round(this.h * this.dpr);
+    fit(canvas, this.dpr);
     this.draw();
   }
 
