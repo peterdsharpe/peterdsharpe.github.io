@@ -11,6 +11,7 @@ const RAD = Math.PI / 180;
 const ALPHAS = Float64Array.from({ length: 49 }, (_, i) => -8 + 0.5 * i);
 const LAYER = 'rgba(246, 171, 45, 0.6)';
 const START = { preset: 'naca4412', alpha: 4, re: 1e6 };
+const SURE = 0.5; // below this confidence XFOIL, which the network learned from, would more likely fail than not
 
 // The two charts share the lift axis, as in a printed airfoil data sheet. All in the SVG's own pixels.
 const BOX = { top: 26, bottom: 236, a: [30, 176], b: [204, 366] };
@@ -20,12 +21,19 @@ const xCD = (cd) => BOX.b[0] + (cd / 0.03) * (BOX.b[1] - BOX.b[0]);
 
 export async function startAirfoil(root, { still, background, weights }) {
   const $ = (name) => root.querySelector(`[data-el="${name}"]`);
-  const box = $('canvas'), space = $('lab-space'), glCanvas = $('gl'), ink = $('ink'), pen = ink.getContext('2d');
-  const [nf, flow] = await Promise.all([
-    loadNeuralFoil(weights),
-    AirfoilFlow.create(glCanvas, background, innerWidth < 700 ? 500 : 1700).catch((e) => { console.info('Airfoil flow picture off:', e.message); glCanvas.remove(); return null; }),
-  ]);
+  const box = $('canvas'), space = $('lab-space'), ink = $('ink'), pen = ink.getContext('2d');
+  let flow = null, loop = null;
+  const [nf] = await Promise.all([loadNeuralFoil(weights), startPicture()]);
   const panel = new PanelMethod(120);
+
+  /** Starts the picture of the flow, again if the device takes the graphics away and gives them back. The rest works without it. */
+  async function startPicture() {
+    const canvas = $('gl');
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); flow = null; root.classList.add('no-picture'); loop?.request(); });
+    canvas.addEventListener('webglcontextrestored', async () => { canvas.replaceWith(canvas.cloneNode()); await startPicture(); resize(); });
+    try { flow = await AirfoilFlow.create(canvas, background, innerWidth < 700 ? 500 : 1700); } catch (e) { console.info('Airfoil flow picture off:', e.message); }
+    root.classList.toggle('no-picture', !flow);
+  }
 
   let preset, shape, alpha = START.alpha, Re = START.re, ghost = null, result = null, polar = null;
   let newShape = true, newPoint = true, newPolar = true, frameCount = 0, job = null, hover = null, grab = null;
@@ -51,25 +59,27 @@ export async function startAirfoil(root, { still, background, weights }) {
   };
 
   function resize() {
-    w = box.clientWidth; h = box.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    w = box.clientWidth; h = box.clientHeight; dpr = Math.min(devicePixelRatio, 2);
+    if (!w) return; // hidden, as in print
     const room = space.getBoundingClientRect(), x = room.left - box.getBoundingClientRect().left; // where the airfoil goes
     chord = Math.min(0.8 * room.width, 1.45 * h);
     const left = x + (room.width - chord) / 2 + 0.25 * chord, up = 0.47 * h;
     view = [-left / chord, -(h - up) / chord, (w - left) / chord, up / chord];
-    for (const c of [glCanvas, ink]) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    for (const c of [$('gl'), ink]) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     flow?.setView(view);
     newPoint = true;
-    loop?.request();
+    frame(0, 0); // at once, because a new size leaves the canvases blank
   }
 
   // ---- physics ----
   function compute() {
     if (newShape || newPoint) {
       result = nf.analyze(shape, alpha, Re);
+      result.sure = result.confidence >= SURE;
       if (newShape) panel.setShape(shape);
-      const outer = panel.solve(alpha, result);
+      const outer = panel.solve(alpha, result.sure ? result : null);
       flow?.setSolution(outer, alpha);
-      result.trusted = Math.abs(outer.CL - result.CL) < 0.1;
+      result.agrees = Math.abs(outer.CL - result.CL) < 0.1;
       result.wake = outer.wakePoints;
       newPolar ||= newShape;
       newShape = newPoint = false;
@@ -93,12 +103,14 @@ export async function startAirfoil(root, { still, background, weights }) {
     text('conf', `${Math.round(100 * result.confidence)}%`);
     text('alpha-value', `${alpha.toFixed(1).replace('-', '−')}°`);
     text('re-value', Number(Re.toPrecision(2)).toLocaleString('en-US'));
-    root.classList.toggle('is-stalled', !result.trusted);
+    root.classList.toggle('is-unsure', !result.sure);
+    text('warning', !result.sure ? 'Low confidence: the network has seen little like this, so don’t trust its numbers.'
+      : flow && !result.agrees ? 'Here the flow picture and the network disagree on the lift, so take the picture as a sketch.' : '');
   }
   function curve(name, p) {
     let a = '', b = '', up = false;
     for (let i = 0; i < ALPHAS.length; i++) {
-      if (p.confidence[i] < 0.35) { up = false; continue; }
+      if (p.confidence[i] < SURE) { up = false; continue; }
       const y = yCL(p.CL[i]).toFixed(1), c = up ? 'L' : 'M';
       a += `${c}${xAlpha(ALPHAS[i]).toFixed(1)} ${y}`;
       b += `${c}${xCD(p.CD[i]).toFixed(1)} ${y}`;
@@ -122,36 +134,33 @@ export async function startAirfoil(root, { still, background, weights }) {
   }
   /** The boundary layer's thickness at station i, from the network's theta and H by Drela's formula. */
   const thickness = ({ theta, H }, i) => Math.min(theta[i] * (3.15 + 1.72 / Math.max(H[i] - 1, 0.1) + H[i]), 0.5);
-  const fill = (points) => { pen.beginPath(); for (const p of points) pen.lineTo(...p); pen.closePath(); pen.fill(); };
-  /** Fills one side's layer; returns its outer edge at the trailing edge, where the wake takes over. */
-  function layer(side) {
-    const sign = side === 'upper' ? 1 : -1, n = nf.blX.length, wall = [], edge = [];
-    for (let i = 0; i <= n; i++) {
-      const x = i < n ? nf.blX[i] : 1, a = Math.max(x - 1e-3, 0), b = Math.min(x + 1e-3, 1), y = surfaceY(shape, side, x);
-      const slope = (surfaceY(shape, side, b) - surfaceY(shape, side, a)) / (b - a), d = (sign * thickness(result[side], Math.min(i, n - 1))) / Math.hypot(1, slope);
-      wall.push(toScreen(x, y)); edge.push(toScreen(x - slope * d, y + d));
+  /** The outer edge of one side's layer: along the wall, then along the panel method's wake line, thinning a little. */
+  function edge(side, sign) {
+    const { wake } = result, last = nf.blX.length - 1, steps = wake.length / 2 - 1, points = [];
+    for (let i = 0; i <= last + 1; i++) {
+      const x = i <= last ? nf.blX[i] : 1, a = Math.max(x - 1e-3, 0), b = Math.min(x + 1e-3, 1);
+      const slope = (surfaceY(shape, side, b) - surfaceY(shape, side, a)) / (b - a), d = (sign * thickness(result[side], Math.min(i, last))) / Math.hypot(1, slope);
+      points.push(toScreen(x - slope * d, surfaceY(shape, side, x) + d));
     }
-    fill([...wall, ...edge.slice().reverse()]);
-    return edge[n];
+    for (let k = 1; k <= steps; k++) {
+      const dx = wake[2 * k] - wake[2 * k - 2], dy = wake[2 * k + 1] - wake[2 * k - 1], d = (sign * (1 - (0.35 * k) / steps) * thickness(result[side], last)) / (Math.hypot(dx, dy) || 1);
+      points.push(toScreen(wake[2 * k] - dy * d, wake[2 * k + 1] + dx * d));
+    }
+    return points;
   }
-  /** Beyond the trailing edge both layers go on as the wake, drawn along the panel method's wake line and fading out. */
-  function wake(top, bottom) {
-    const at = result.wake, n = at.length / 2, up = [top], down = [bottom], last = nf.blX.length - 1;
-    for (let k = 1; k < n; k++) {
-      const dx = at[2 * k] - at[2 * k - 2], dy = at[2 * k + 1] - at[2 * k - 1], l = Math.hypot(dx, dy) || 1, s = 1 - (0.35 * k) / (n - 1);
-      for (const [list, d] of [[up, s * thickness(result.upper, last)], [down, -s * thickness(result.lower, last)]]) list.push(toScreen(at[2 * k] - (dy / l) * d, at[2 * k + 1] + (dx / l) * d));
-    }
-    const fade = pen.createLinearGradient(...toScreen(1, 0), ...toScreen(at[2 * n - 2], at[2 * n - 1]));
+  /** Both layers and the wake as one shape, which fades out downstream. The body is painted over its inside. */
+  function layer() {
+    const { wake } = result, fade = pen.createLinearGradient(...toScreen(1, 0), ...toScreen(...wake.slice(-2)));
     fade.addColorStop(0, LAYER); fade.addColorStop(1, 'rgba(246, 171, 45, 0)');
-    pen.fillStyle = fade;
-    fill([...up, ...down.reverse()]);
+    pen.beginPath();
+    for (const p of [...edge('upper', 1), ...edge('lower', -1).reverse()]) pen.lineTo(...p);
+    pen.fillStyle = fade; pen.fill();
   }
   function paint() {
     pen.setTransform(dpr, 0, 0, dpr, 0, 0);
     pen.clearRect(0, 0, w, h);
     if (!flow) { pen.fillStyle = background; pen.fillRect(0, 0, w, h); }
-    pen.fillStyle = LAYER;
-    wake(layer('upper'), layer('lower'));
+    if (result.sure) layer();
     outline(shape); pen.fillStyle = '#eef2f7'; pen.fill();
     if (ghost) { outline(ghost.shape); pen.setLineDash([5, 4]); pen.lineWidth = 1.3; pen.strokeStyle = '#5d6b7e'; pen.stroke(); pen.setLineDash([]); }
     const at = grab ?? hover;
@@ -173,14 +182,15 @@ export async function startAirfoil(root, { still, background, weights }) {
     loop.request();
   }
   const setAlpha = (value) => { alpha = value; $('alpha').value = value; newPoint = true; };
-  const remember = () => { ghost = { shape, polar: polar ?? nf.polar(shape, ALPHAS, Re), CD: result.CD }; };
+  const remember = () => { ghost = { shape, polar: polar ?? nf.polar(shape, ALPHAS, Re) }; };
 
   function optimize() {
     cancel();
-    if (alpha < -2 || alpha > 8 || result.CL < 0.05) setAlpha(Math.min(Math.max(alpha, 2), 6));
+    const from = alpha;
+    if (alpha < -2 || alpha > 8 || result.CL < 0.05) setAlpha(Math.min(Math.max(alpha, 2), 6)); // the search needs some lift, and room below stall
     newShape = true; compute();
     remember();
-    job = { steps: reduceDrag(nf, shape, alpha, Re), CD: result.CD, ms: 0, calls: 0 };
+    job = { steps: reduceDrag(nf, shape, alpha, Re), before: result, ms: 0, at: alpha === from ? '' : `Starting at ${alpha}°: ` };
     $('optimize').disabled = true;
     root.classList.add('is-used');
     say('Searching…');
@@ -190,14 +200,24 @@ export async function startAirfoil(root, { still, background, weights }) {
   function step() {
     const t0 = performance.now(), { value, done } = job.steps.next();
     job.ms += performance.now() - t0;
-    if (!done) { shape = value.shape; setAlpha(value.alpha); job.calls = value.calls; newShape = true; return; }
-    const now = nf.analyze(shape, alpha, Re).CD, saved = Math.round(100 * (1 - now / job.CD));
-    const seconds = (job.ms / 1000).toFixed(1), calls = job.calls.toLocaleString('en-US');
-    say(saved >= 2 ? `${saved}% less drag at the same lift and pitching moment, after ${calls} analyses in ${seconds} sec. Dashed: where it started.`
-      : `Already close to the best this search can find (${calls} analyses in ${seconds} sec).`);
+    if (!done) { shape = value.shape; setAlpha(value.alpha); newShape = true; return; }
+    const saved = Math.round(100 * (1 - nf.analyze(shape, alpha, Re).CD / job.before.CD));
+    const effort = `${value.calls.toLocaleString('en-US')} analyses in ${(job.ms / 1000).toFixed(1)} sec`;
+    say(job.at + (!job.before.sure ? `A shape near yours that the network is surer of, after ${effort}. Dashed: yours.`
+      : saved >= 2 ? `${saved}% less drag at the same lift, with nearly the same pitching moment, after ${effort}. Dashed: where it started.`
+        : `Already close to the best this search can find (${effort}).`));
     job = null;
     $('optimize').disabled = false;
     newPolar = true;
+  }
+
+  /** Saves the section as a Selig-format coordinate file, which XFOIL and CAD tools read. */
+  function save() {
+    const xy = coords(shape, 80), name = ghost ? `${preset.name} modified` : preset.name;
+    const rows = Array.from({ length: xy.length / 2 }, (_, i) => `${xy[2 * i].toFixed(6).padStart(9)} ${xy[2 * i + 1].toFixed(6).padStart(9)}`);
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([`${name}\n${rows.join('\n')}\n`], { type: 'text/plain' })), download: `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.dat` });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
 
   // ---- pointer ----
@@ -205,6 +225,7 @@ export async function startAirfoil(root, { still, background, weights }) {
   ink.addEventListener('pointermove', (e) => {
     const [px, py] = place(e);
     if (grab) {
+      if (e.pointerId !== grab.id) return;
       const [, y] = toAirfoil(px + grab.dx, py + grab.dy);
       shape = constrain(drag(grab.shape, grab.side, grab.x, y), grab.side);
       newShape = true;
@@ -213,12 +234,13 @@ export async function startAirfoil(root, { still, background, weights }) {
     loop.request();
   });
   ink.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button) return;
     const [px, py] = place(e), at = nearest(px, py, e.pointerType === 'mouse' ? 26 : 44);
     if (!at) return;
     cancel();
     const [sx, sy] = toScreen(at.x, surfaceY(shape, at.side, at.x));
     if (!ghost) remember();
-    grab = { ...at, shape, dx: sx - px, dy: sy - py };
+    grab = { ...at, id: e.pointerId, shape, dx: sx - px, dy: sy - py };
     ink.setPointerCapture(e.pointerId);
     root.classList.add('is-used');
     say('');
@@ -227,9 +249,8 @@ export async function startAirfoil(root, { still, background, weights }) {
   const release = () => { if (grab) { grab = null; newPolar = true; loop.request(); } };
   for (const type of ['pointerup', 'pointercancel']) ink.addEventListener(type, release);
   ink.addEventListener('pointerleave', () => { if (!grab) { hover = null; loop.request(); } });
-  ink.addEventListener('touchstart', (e) => { // a touch on the airfoil reshapes it; anywhere else it scrolls the page
-    const [px, py] = place(e.touches[0]);
-    if (nearest(px, py, 44)) e.preventDefault();
+  ink.addEventListener('touchstart', (e) => { // one finger on the airfoil reshapes it; anywhere else it scrolls the page
+    if (e.touches.length === 1 && nearest(...place(e.touches[0]), 44)) e.preventDefault();
   }, { passive: false });
 
   // ---- controls ----
@@ -238,21 +259,24 @@ export async function startAirfoil(root, { still, background, weights }) {
   $('alpha').addEventListener('input', (e) => { cancel(); alpha = +e.target.value; newPoint = true; loop.request(); });
   $('re').addEventListener('input', (e) => { cancel(); Re = 10 ** +e.target.value; newPoint = newPolar = true; if (ghost) ghost.polar = nf.polar(ghost.shape, ALPHAS, Re); loop.request(); });
   $('optimize').addEventListener('click', optimize);
+  $('save').addEventListener('click', save);
   $('reset').addEventListener('click', () => { alpha = START.alpha; Re = START.re; $('alpha').value = alpha; $('re').value = Math.log10(Re); newPoint = true; choose(preset.id); });
 
-  const loop = animate(box, (dt, ms) => {
+  function frame(dt, ms) {
+    if (!w) return;
+    if (dpr !== Math.min(devicePixelRatio, 2)) { resize(); return; } // the window has moved to another display
     frameCount++;
     for (let i = ms > 40 ? 4 : 1; job && i > 0; i--) step(); // one step per frame shows the search; slow displays skip some
     compute();
-    flow?.draw(dt * 0.85, dpr, still);
+    flow?.draw(dt * 0.85, dpr);
     paint();
     if (newPolar || job) loop.request();
-  }, still);
-  new ResizeObserver(resize).observe(box);
-  resize();
+  }
+  loop = animate($('grid'), frame); // the whole section, because on a phone the picture leaves the screen before the controls do
   choose(START.preset);
   $('alpha').value = alpha; $('re').value = Math.log10(Re);
-  compute();
+  resize();
+  new ResizeObserver(resize).observe(box);
   root.classList.add('is-live');
 
   // How long one analysis takes on this device, for the caption.

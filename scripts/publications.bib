@@ -5,20 +5,6 @@
 %   x-authors  author line, where the .bib has only a partial list
 % Four entries have no public record; their fields come from the CV.
 
-@inproceedings{sharpe2026globe,
-  title     = {{GLOBE}: Accurate Surrogates for Boundary-Driven {PDEs} via Domain-Inspired Architectures and Equivariance},
-  author    = {Peter Sharpe},
-  booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
-  year      = {2026},
-  eprint    = {2511.15856},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  url       = {https://openreview.net/forum?id=YvUcvzejJe},
-  x-venue = {NeurIPS 2026},
-  x-links = {Paper https://arxiv.org/abs/2511.15856; OpenReview https://openreview.net/forum?id=YvUcvzejJe; Code https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/models/globe; Docs https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/globe.html},
-  x-summary = {A neural field built like a boundary-element method, with learned kernels. With 117,000 parameters it reaches about 50× lower pressure error (MSE) on AirfRANS than the best surrogate published before it.}
-}
-
 @misc{sharpe2026scaling,
   title  = {Count the Books, Not the Words: Scaling Laws for Neural {PDE} Surrogates in Physics},
   author = {Peter D. Sharpe and Sanjay Choudhry},
@@ -29,7 +15,7 @@
   url    = {https://arxiv.org/abs/2612.25545},
   x-venue = {arXiv, 2026},
   x-links = {Paper https://arxiv.org/abs/2612.25545},
-  x-summary = {Scaling laws for neural surrogates, from 1.3 million to 1.05 billion parameters. The unit of data is the simulation: more of them keep helping, while more points in each, or a wider model, soon do not.}
+  x-summary = {Scaling laws for neural surrogates, from 1.3 million to 1.05 billion parameters. Adding simulations keeps lowering the error. Adding points from each one, or widening the model, soon stops helping.}
 }
 
 @misc{jing2026faster,
@@ -42,7 +28,7 @@
   url    = {https://arxiv.org/abs/2612.23272},
   x-venue = {arXiv, 2026},
   x-links = {Paper https://arxiv.org/abs/2612.23272},
-  x-summary = {What does it buy a surrogate to be told more about the shape? Mostly speed: a large gain early in training that is nearly gone by the end.}
+  x-summary = {On 399 car shapes, a richer geometry input lowers the error by 37% early in training, but by under 4% at the end.}
 }
 
 @misc{sharpe2026isla,
@@ -55,7 +41,7 @@
   url    = {https://arxiv.org/abs/2611.17141},
   x-venue = {arXiv, 2026},
   x-links = {Paper https://arxiv.org/abs/2611.17141; Code https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/experimental/models/isla; Docs https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/isla.html},
-  x-summary = {A transformer for boundary-driven physics whose answer does not depend on how the problem is rotated, scaled, or meshed. On AeroZoo its velocity and pressure errors are 1.9× and 2.2× lower than the best baseline’s.}
+  x-summary = {A transformer for boundary-driven physics, built so that rotating, rescaling, or remeshing a problem barely changes its error. On AeroZoo its velocity and pressure errors are 1.9× and 2.2× lower than the best baseline’s.}
 }
 
 @misc{sharpe2026aerozoo,
@@ -69,7 +55,7 @@
   x-venue = {arXiv, 2026},
   x-coauthors = {equal},
   x-links = {Paper https://arxiv.org/abs/2611.17152; Dataset https://huggingface.co/datasets/nvidia/AeroZoo},
-  x-summary = {3,815 solved 3D airflow problems, each with its own shape, enclosure, boundary conditions, and Reynolds number, with splits that test generalization.}
+  x-summary = {3,815 solved 3D airflow problems across seven families of shapes and eight kinds of enclosure, with splits that test generalization.}
 }
 
 @misc{sharpe2026physicsnemomesh,
@@ -83,6 +69,20 @@
   x-venue = {arXiv, 2026},
   x-links = {Paper https://arxiv.org/abs/2610.39072; Code https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/mesh; Guide https://docs.nvidia.com/physicsnemo/latest/user-guide/mesh.html},
   x-summary = {Meshes as differentiable GPU tensors, in any number of dimensions. On a 17.7-million-triangle car, the median operation runs 198× faster than on a 72-thread CPU.}
+}
+
+@inproceedings{sharpe2026globe,
+  title     = {{GLOBE}: Accurate Surrogates for Boundary-Driven {PDEs} via Domain-Inspired Architectures and Equivariance},
+  author    = {Peter Sharpe},
+  booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year      = {2026},
+  eprint    = {2511.15856},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url       = {https://openreview.net/forum?id=YvUcvzejJe},
+  x-venue = {NeurIPS 2026},
+  x-links = {Paper https://arxiv.org/abs/2511.15856; OpenReview https://openreview.net/forum?id=YvUcvzejJe; Code https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/models/globe; Docs https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/globe.html},
+  x-summary = {A neural field built like a boundary-element method, with learned kernels. With 117,000 parameters it reaches about 50× lower pressure error (MSE) on AirfRANS’s full split than the best surrogate published before it.}
 }
 
 @misc{ashton2026hiliftaeroml,

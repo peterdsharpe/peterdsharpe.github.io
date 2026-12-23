@@ -1,27 +1,42 @@
 // Wires up the home page. The text never waits for any of this: the two live figures load after it, the airfoil only when
 // it comes near the screen, and each one stops whenever it is out of sight.
 import './theme.js';
-import { PRESSURE, SPEED, cssRamp } from './gl.js';
 
-const $ = (name, root = document) => root.querySelector(`[data-el="${name}"]`);
+const $ = (name) => document.querySelector(`[data-el="${name}"]`);
 const STAGE = '#0c121b';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---- color bars ----
-$('bar-cp').style.background = cssRamp(PRESSURE);
-$('bar-speed').style.background = cssRamp(SPEED);
-$('bar-isla').style.background = 'linear-gradient(90deg, #1B2A4A 0%, #4B79A1 20%, #F1F3F5 40%, #E08214 70%, #B2182B 100%)'; // the paper's scale, 1 at 40%
+// ---- motion: one state and two buttons for both live figures, whenever each one starts ----
+const views = {};
+const pauses = document.querySelectorAll('[data-el="pause"]');
+let paused;
+function setPaused(value) {
+  paused = value;
+  for (const b of pauses) b.textContent = paused ? 'Play' : 'Pause';
+  for (const v of Object.values(views)) v.pause(paused);
+}
+const join = (name, view) => { views[name] = view; view.pause(paused); };
+for (const b of pauses) b.addEventListener('click', () => setPaused(!paused));
+setPaused(still);
 
 // ---- hero ----
-// Solved cases of AeroZoo. `bar` is the range of the pressure colors, white in the middle: in a closed duct, or where two
-// streams meet, the pressure on the whole body sits above the reference.
+// Solved cases of AeroZoo. `bar` is the range of the pressure colors, white in the middle: inside a duct, or where two
+// streams meet, the pressure on the whole body sits above the reference. `ticks` marks the ends that the body's pressure
+// passes. The jackalope is mirrored because its face is on the far side.
 const CASES = [
-  { slug: 'jackalope', name: 'Jackalope', text: 'in a sphere of air, at a Reynolds number of 14,000.', yaw: 0.5, pitch: 0.08, bar: [-1.2, 1.2] },
-  { slug: 'crescent', name: 'Crescent', text: 'where a slow and a fast stream meet, at a Reynolds number of 17,000.', yaw: 0.45, pitch: 0.12, bar: [0.2, 4.4] },
-  { slug: 'duct', name: 'Blob', text: 'in a closed duct, at a Reynolds number of 2,300.', yaw: 0.45, pitch: 0.1, bar: [6.7, 9.1] },
-  { slug: 'beads', name: 'Beads', text: 'in an open box, at a Reynolds number of 22 million.', yaw: 0.45, pitch: 0.12, bar: [-1.2, 1.2] },
+  { slug: 'jackalope', name: 'Jackalope', text: 'in a sphere of air, at a Reynolds number of 14,000.', what: 'a jackalope', yaw: 0.45, pitch: 0.1, bar: [-1.2, 1.2], ticks: ['≤ −1.2', '0', '1.2'], mirror: true },
+  { slug: 'crescent', name: 'Crescent', text: 'where a slow and a fast stream meet, at a Reynolds number of 17,000.', what: 'a crescent', yaw: 0.45, pitch: 0.12, bar: [0, 4.6], ticks: ['≤ 0', '2.3', '≥ 4.6'] },
+  { slug: 'duct', name: 'Blob', text: 'inside a duct, at a Reynolds number of 2,300.', what: 'a blob in a duct', yaw: 0.45, pitch: 0.1, bar: [7, 10], ticks: ['7', '8.5', '≥ 10'] },
+  { slug: 'beads', name: 'Beads', text: 'in an open box, at a Reynolds number of 22 million.', what: 'a branching string of beads', yaw: 0.45, pitch: 0.12, bar: [-1.2, 1.2], ticks: ['≤ −1.2', '0', '1.2'] },
 ];
-const views = [];
+function caption({ name, text, what, ticks }) {
+  $('case-name').textContent = name;
+  $('case-text').textContent = text;
+  $('flow').setAttribute('aria-label', `Streamlines of air flowing around ${what}, whose surface is colored by pressure. Drag or use the arrow keys to rotate.`);
+  [...$('ticks-cp').children].forEach((b, i) => { b.textContent = ticks[i]; });
+}
+const noFlow = (on) => { document.documentElement.classList.toggle('no-flow', on); if (on) caption(CASES[0]); }; // the still shows the first case
+
 async function hero() {
   const canvas = $('flow'), space = $('space');
   const { FlowView } = await import('./flow3d.js');
@@ -32,53 +47,43 @@ async function hero() {
       ? { x, y, w: s.width, h: s.height, fill: 0.86, quiet: { axis: 'y', from: y - 30, to: y + 50, level: 0.12 } }
       : { x: x - 0.02 * c.width, y: y + 0.07 * s.height, w: s.width, h: 0.9 * s.height, fill: 0.84, quiet: { axis: 'x', from: x - 110, to: x + 130, level: 0.1 } };
   };
-  const view = await FlowView.create(canvas, { background: STAGE, frame, still });
-  views.push(view);
+  // A device may take the graphics away, for example while it sleeps. The still stands in until they are back.
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); noFlow(true); });
+  canvas.addEventListener('webglcontextrestored', () => { canvas.replaceWith(canvas.cloneNode()); noFlow(false); start(); });
+  const view = await FlowView.create(canvas, { background: STAGE, frame, onslow: () => setPaused(true) });
+  join('hero', view);
+
   const buttons = CASES.map((c) => Object.assign(document.createElement('button'), { type: 'button', textContent: c.name }));
+  let shown = 0;
+  const press = (i) => buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   const show = async (i) => {
-    buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    $('case-name').textContent = CASES[i].name;
-    $('case-text').textContent = CASES[i].text;
-    const [lo, hi] = CASES[i].bar, ticks = $('ticks-cp').children;
-    [lo, (lo + hi) / 2, hi].forEach((v, k) => { ticks[k].textContent = `${+v.toFixed(1)}`.replace('-', '−'); });
-    await view.show(`data/flow/${CASES[i].slug}.bin.gz`, CASES[i]);
+    press(i);
+    try {
+      if (await view.show(`data/flow/${CASES[i].slug}.bin.gz`, CASES[i])) { shown = i; caption(CASES[i]); }
+    } catch (e) { press(shown); throw e; }
   };
-  buttons.forEach((b, i) => b.addEventListener('click', () => show(i).catch(() => {})));
-  if (CASES.length > 1) $('cases').replaceChildren(...buttons);
+  buttons.forEach((b, i) => b.addEventListener('click', () => show(i).catch((e) => console.info('Case not loaded:', e.message))));
+  $('cases').replaceChildren(...buttons);
   await show(0);
 }
-hero().catch((e) => { console.info('Flow figure off:', e.message); document.documentElement.classList.add('no-flow'); });
-
-$('pause').addEventListener('click', (e) => {
-  const paused = e.target.getAttribute('aria-pressed') !== 'true';
-  e.target.setAttribute('aria-pressed', paused);
-  e.target.textContent = paused ? 'Play' : 'Pause';
-  for (const v of views) v.pause(paused);
-});
-if (still) $('pause').hidden = true;
+const start = () => hero().catch((e) => { console.info('Flow figure off:', e.message); noFlow(true); });
+start();
 
 // ---- ISLA against the solver: one divider for all panels, moved by pointing at any of them ----
 {
   const box = $('compare'), slider = $('divider');
-  const set = (v) => { box.style.setProperty('--at', `${v}%`); };
+  const set = () => box.style.setProperty('--at', `${slider.value}%`);
   const follow = (e) => {
     const r = e.target.closest('.compare figure > div')?.getBoundingClientRect();
     if (!r) return;
     slider.value = (100 * (e.clientX - r.left)) / r.width;
-    set(slider.value);
+    set();
   };
-  slider.addEventListener('input', () => set(slider.value));
-  box.addEventListener('pointermove', follow);
-  box.addEventListener('pointerdown', follow);
-}
-
-// ---- scaling chart: width 384 of the paper's Figure 2, [volume points in the training set in millions, error ratio] ----
-{
-  const points = [[12580, 1], [3044.7, 1.004], [744.1, 1.014], [201.1, 0.999], [40.22, 1.017], [20.11, 1.011], [6.284, 1.018], [2.011, 1.023], [0.644, 1.13], [0.201, 1.173]];
-  const cases = [[12580, 1], [3062.8, 1.728], [733.7, 3.801], [196.7, 6.24], [34.44, 10.469], [15.4, 10.891], [10.38, 11.468], [3.649, 11.716]];
-  const X = (t) => (100 * (Math.log10(t * 1e6) - 5)) / 5.3, Y = (r) => 95 - 26.3 * Math.log2(r);
-  for (const [name, data] of [['cases-line', cases], ['points-line', points]]) $(name).setAttribute('d', `M${data.map(([t, r]) => `${X(t).toFixed(2)} ${Y(r).toFixed(2)}`).join('L')}`);
-  $('chart-dots').innerHTML = [...cases.slice(1).map((d) => [...d, 'c']), ...points.map((d) => [...d, ''])].map(([t, r, c]) => `<i class="${c}" style="left:${X(t).toFixed(2)}%;top:${Y(r).toFixed(2)}%"></i>`).join('');
+  let from = [0, 0]; // where a finger went down: up or down from there scrolls the page, and only sideways moves the line
+  slider.addEventListener('input', set);
+  box.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
+  box.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || Math.abs(e.clientX - from[0]) > 4 + Math.abs(e.clientY - from[1])) follow(e); });
+  box.addEventListener('click', follow);
 }
 
 // ---- airfoil ----
@@ -88,6 +93,6 @@ new IntersectionObserver(async ([e], observer) => {
   observer.disconnect();
   try {
     const { startAirfoil } = await import('./airfoil-demo.js');
-    views.push(await startAirfoil(lab, { still, background: STAGE, weights: 'data/neuralfoil-large.bin.gz' }));
-  } catch (err) { console.error(err); lab.classList.add('is-off'); }
+    join('airfoil', await startAirfoil(lab, { still, background: STAGE, weights: 'data/neuralfoil-large.bin.gz' }));
+  } catch (err) { console.info('Airfoil figure off:', err.message); lab.classList.add('is-off'); }
 }, { rootMargin: '700px' }).observe(lab);

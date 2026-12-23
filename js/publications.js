@@ -1,12 +1,10 @@
 import './theme.js';
 
-// "Copy BibTeX": the entry comes from publications.bib, which is fetched once, when first needed.
-let file;
+// "Copy BibTeX": each button carries its entry. Where the clipboard is closed to the page, publications.bib opens instead.
 document.addEventListener('click', async (e) => {
-  const button = e.target.closest('[data-cite]');
+  const button = e.target.closest('[data-bib]');
   if (!button) return;
-  file ??= fetch('publications.bib').then((r) => r.text());
-  const entry = (await file).split(/\n\n(?=@)/).find((t) => t.includes(`{${button.dataset.cite},`));
-  try { await navigator.clipboard.writeText(`${entry.trim()}\n`); button.textContent = 'Copied'; } catch { location.href = 'publications.bib'; }
+  try { await navigator.clipboard.writeText(`${button.dataset.bib}\n`); } catch { location.href = 'publications.bib'; return; }
+  button.textContent = 'Copied';
   setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 1800);
 });

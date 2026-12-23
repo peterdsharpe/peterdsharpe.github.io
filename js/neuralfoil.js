@@ -1,8 +1,10 @@
 // NeuralFoil 0.3.3 inference, equal to the Python package's get_aero_from_kulfan_parameters().
-// Weights come from pack_weights.py, which documents the file layout.
+// Weights come from scripts/pack_neuralfoil.py, which documents the file layout.
 //
 // Every case is evaluated twice, as given and mirrored top to bottom, and the two answers are averaged, so that the
 // result has exact up-down symmetry. Rows of the batch therefore come in pairs: 2k is as given, 2k + 1 is mirrored.
+
+import { fetchGz } from './gl.js';
 
 const N_IN = 25;
 const N_BL = 32; // boundary-layer stations per side
@@ -145,18 +147,7 @@ export class NeuralFoil {
   }
 }
 
-export async function loadNeuralFoil(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`NeuralFoil weights: ${response.status} for ${url}`);
-  let buffer = await response.arrayBuffer();
-  const head = new Uint8Array(buffer, 0, 2);
-  // A server that sends Content-Encoding: gzip has already had its reply unpacked by the browser.
-  if (head[0] === 0x1f && head[1] === 0x8b) {
-    const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
-    buffer = await new Response(stream).arrayBuffer();
-  }
-  return new NeuralFoil(buffer);
-}
+export const loadNeuralFoil = async (url) => new NeuralFoil(await fetchGz(url));
 
 // Regroups a layer into blocks of 4 output rows with their weights interleaved, so that multiplyAdd reads them in order.
 function packLayer(weight, bias, nIn, nOut) {

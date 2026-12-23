@@ -13,7 +13,7 @@ const unpack = (v, te) => ({ upper: v.slice(0, 8), lower: v.slice(8, 16), le: v[
 const thickness = (s, x) => surfaceY(s, 'upper', x) - surfaceY(s, 'lower', x);
 const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
 
-/** Yields {shape, alpha, calls} after every step, until the cost stops falling. */
+/** Yields {shape, alpha, calls} after every step, until the cost stops falling; returns the final {calls}. */
 export function* reduceDrag(nf, start, alpha0, Re, maxSteps = 90) {
   let calls = 0;
   const run = (shape, alpha) => { calls += 3; return nf.polar(shape, [alpha - SPREAD, alpha, alpha + SPREAD], Re); };
@@ -51,12 +51,12 @@ export function* reduceDrag(nf, start, alpha0, Re, maxSteps = 90) {
       if (next.f < now.f + 1e-4 * s * dot(d, g)) break;
       next = null;
     }
-    if (!next) { if (!H) return; H = null; if (++idle > 1) return; continue; }
+    if (!next) { if (!H || ++idle > 1) break; H = null; continue; }
     const fall = now.f - next.f, dx = y.map((v, i) => v - x[i]), old = g;
     x = y; now = next;
     yield { shape: unpack(x, start.te), alpha: now.alpha, calls };
     idle = fall < 2e-4 ? idle + 1 : 0;
-    if (idle > 5) return;
+    if (idle > 5) break;
     g = gradient();
     const dg = g.map((v, i) => v - old[i]), sy = dot(dx, dg);
     if (H && sy > 1e-10) {
@@ -64,4 +64,5 @@ export function* reduceDrag(nf, start, alpha0, Re, maxSteps = 90) {
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) H[i][j] += ((1 + yHy / sy) * dx[i] * dx[j] - dx[i] * Hy[j] - Hy[i] * dx[j]) / sy;
     }
   }
+  return { calls };
 }

@@ -53,7 +53,7 @@ def item(kind, key, f):
     if "x-summary" in f:
         rows.append(f'<p class="summary">{html.escape(f["x-summary"], quote=False)}</p>')
     more = "".join(f'<a href="{html.escape(u)}">{label.replace("_", " ")}</a> ' for label, u in links)
-    rows.append(f'<p class="links">{more}<button type="button" data-cite="{key}">Copy BibTeX</button></p>')
+    rows.append(f'<p class="links">{more}<button type="button" data-bib="{html.escape(bibtex(kind, key, f))}">Copy BibTeX</button></p>')
     return f'<li id="{key}"><span class="year">{f["year"]}</span><div>' + "\n".join(rows) + "</div></li>"
 
 

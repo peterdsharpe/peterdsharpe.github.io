@@ -9,7 +9,7 @@ export async function program(gl, vs, fs, feedback) {
   const p = gl.createProgram();
   const shaders = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([type, src]) => {
     const s = gl.createShader(type);
-    gl.shaderSource(s, `#version 300 es\nprecision highp float;\n${src}`);
+    gl.shaderSource(s, `#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n${src}`);
     gl.compileShader(s);
     gl.attachShader(p, s);
     return s;
@@ -52,9 +52,7 @@ export function rampTexture(gl, stops) {
   return t;
 }
 
-/** Color stops as a CSS gradient, for a color bar that matches the figure. */
-export const cssRamp = (stops) => `linear-gradient(90deg, ${stops.map(([t, h]) => `#${h} ${(100 * t).toFixed(1)}%`).join(', ')})`;
-
+// The two color scales. The color bars in site.css repeat them, and tests/page.test.js compares the two.
 // Pressure: blue low, white at zero, red high (ColorBrewer RdBu, its darkest ends lifted to read on a dark ground).
 export const PRESSURE = [[0, '14509a'], [0.12, '2f79b8'], [0.26, '62a9d2'], [0.4, 'b6d6e8'], [0.5, 'f5f4f2'], [0.6, 'f8c9b0'], [0.74, 'e6866a'], [0.88, 'c4313a'], [1, '8c1127']];
 // Speed: blue slower than the inlet, pale at the inlet speed, warm faster.
@@ -71,11 +69,11 @@ export async function fetchGz(url, signal) {
 }
 
 /**
- * Calls frame(dt) for every display frame while `canvas` is near the screen and the tab is visible; stops completely otherwise.
- * While paused, each request() draws one frame with dt = 0.
+ * Calls frame(dt, ms) for every display frame while `element` is near the screen and the tab is visible; stops completely
+ * otherwise. It starts paused, and while paused each request() draws one frame with dt = 0.
  */
-export function animate(canvas, frame, paused = false) {
-  let raf = 0, then = 0, visible = false;
+export function animate(element, frame) {
+  let raf = 0, then = 0, visible = false, paused = true;
   const tick = (now) => {
     raf = 0;
     const ms = then ? now - then : 16;
@@ -85,7 +83,7 @@ export function animate(canvas, frame, paused = false) {
   };
   const request = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
   const wake = () => { then = 0; request(); };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { rootMargin: '80px' }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { rootMargin: '80px' }).observe(element);
   document.addEventListener('visibilitychange', wake);
   return { request, pause(p) { paused = p; wake(); } };
 }

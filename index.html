@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peter Sharpe | Physics-AI research and engineering software</title>
   <meta name="description" content="Peter Sharpe designs neural networks that predict airflow and other physics for engineers, and builds the datasets and GPU software behind them. NVIDIA PhysicsNeMo, PyTorch TensorDict, AeroSandbox, NeuralFoil. PhD, MIT.">
+  <meta name="theme-color" content="#0c121b">
   <link rel="canonical" href="https://peterdsharpe.github.io/">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="favicon.ico">
@@ -20,6 +21,7 @@
   <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="data/flow/jackalope.bin.gz" as="fetch" crossorigin>
   <link rel="modulepreload" href="js/flow3d.js">
+  <link rel="modulepreload" href="js/gl.js">
   <link rel="stylesheet" href="css/site.css">
   <script>try { const t = localStorage.getItem('ps-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
   <noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
@@ -74,8 +76,9 @@
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1>Peter Sharpe</h1>
-        <p class="lede">I design neural networks that predict airflow and other physics for engineers, build the datasets and GPU software behind them, and study how they scale.</p>
-        <p>At NVIDIA, I’m the <a href="https://github.com/NVIDIA/physicsnemo/graphs/contributors">#1 contributor</a> to PhysicsNeMo, its open-source framework for physics-AI. I’m also the lead maintainer of PyTorch’s <a href="https://github.com/pytorch/tensordict">TensorDict</a>, downloaded <span data-n="tensordict.month">1.8 million</span> times a month, and the author of <a href="https://github.com/peterdsharpe/AeroSandbox">AeroSandbox</a>, the most-downloaded Python framework for aircraft design. PhD, MIT.</p>
+        <p class="job">Senior Scientific Machine Learning Software Engineer, NVIDIA</p>
+        <p class="lede">I design neural networks that predict airflow and other physics for engineers, build the datasets and GPU software behind them, and study how they scale, up to a billion parameters.</p>
+        <p>I’m the <a href="https://github.com/NVIDIA/physicsnemo/graphs/contributors">#1 contributor</a> to PhysicsNeMo, NVIDIA’s open-source framework for <span class="nb">physics-AI</span>, the lead maintainer of PyTorch’s <a href="https://github.com/pytorch/tensordict">TensorDict</a> (<span data-n="tensordict.month">1.8 million</span> downloads a month), and the author of <a href="https://github.com/peterdsharpe/AeroSandbox">AeroSandbox</a>, the most-downloaded Python framework for aircraft design. PhD from MIT, based in Boston.</p>
         <ul class="contact">
           <li><a href="mailto:peterdsharpe@gmail.com">Email</a></li>
           <li><a href="https://scholar.google.com/citations?user=2nHAAw8AAAAJ">Google Scholar</a></li>
@@ -87,11 +90,11 @@
       <div class="hero-space" data-el="space"></div>
       <div class="hero-caption">
         <div class="cases" data-el="cases" role="group" aria-label="Choose a flow problem"></div>
-        <p class="case-text"><span data-el="case-name">Jackalope</span> <span data-el="case-text">in a sphere of air, at a Reynolds number of 14,000.</span> <span class="case-more">One of 3,815 solved flows in <a href="#aerozoo">AeroZoo</a>. <span class="drag-note">Drag to turn it.</span></span></p>
+        <p class="case-text"><span data-el="case-name">Jackalope</span> <span data-el="case-text">in a sphere of air, at a Reynolds number of 14,000.</span> <span class="case-more">Solved with CFD for <a href="#aerozoo">AeroZoo</a>. <span class="drag-note">Drag to turn it.</span></span></p>
         <div class="bars">
-          <div class="bar"><span>Surface pressure, C<sub>p</sub></span><i data-el="bar-cp"></i><span class="ticks" data-el="ticks-cp"><b>−1.2</b><b>0</b><b>1.2</b></span></div>
-          <div class="bar"><span>Speed ÷ inlet speed</span><i data-el="bar-speed"></i><span class="ticks"><b>0</b><b>1</b><b>2</b></span></div>
-          <button type="button" class="pause" data-el="pause" aria-pressed="false">Pause</button>
+          <div class="bar"><span>Surface pressure, C<sub>p</sub></span><i class="pressure"></i><span class="ticks" data-el="ticks-cp"><b>≤ −1.2</b><b>0</b><b>1.2</b></span></div>
+          <div class="bar"><span>Speed ÷ inlet speed</span><i class="speed"></i><span class="ticks"><b>0</b><b>1</b><b>2</b></span></div>
+          <button type="button" class="pause" data-el="pause">Pause</button>
         </div>
       </div>
     </div>
@@ -99,12 +102,12 @@
 
   <section class="wrap work" id="work">
     <h2>Research</h2>
-    <p class="intro">I ask two things of a physics model, whether it is a solver or a neural network. It should be given the whole problem: the shape, the boundary conditions, and the flow parameters. And its answer should stay the same when you rotate that problem, change its units, or redraw its mesh.</p>
+    <p class="intro">I work mostly on neural surrogates: networks that learn to stand in for a physics simulation. I hold them to the standard of a good solver. They get the whole problem: the shape, the boundary conditions, and the flow parameters. And rotating that problem, changing its units, or redrawing its mesh should not change the flow they predict.</p>
 
     <article class="item" id="aerozoo">
       <div class="item-text">
         <h3>AeroZoo</h3>
-        <p>3,815 solved 3D airflow problems, for testing whether a model generalizes. Every one has its own shape, enclosure, boundary conditions, and Reynolds number, from 10<sup>3</sup> to 10<sup>8</sup>. On enclosures and boundary layouts held out of training, the best model’s velocity error is <strong>3.8 to 8.4 times higher</strong>.</p>
+        <p>3,815 solved 3D airflow problems, for testing whether a model generalizes. Each is a different problem, drawn from seven families of shapes, eight kinds of enclosure, and Reynolds numbers from 10<sup>3</sup> to 10<sup>8</sup>. New families of shapes barely change the error of the best model tested, ISLA. New enclosures or boundary conditions raise it <strong>3.8 to 8.4 times</strong>.</p>
         <p class="meta">With Carmelo Gonzales (co-lead), Corey Adams, Mohammadmehdi Ataei, and Sanjay Choudhry. 2026.</p>
         <p class="links"><a href="https://huggingface.co/datasets/nvidia/AeroZoo">Dataset</a> <a href="https://arxiv.org/abs/2611.17152">Paper</a></p>
       </div>
@@ -135,7 +138,7 @@
           <li title="Blender bluff, case 11: symmetry hemisphere, Re = 4.2 × 10⁷"><img src="img/zoo/zoo-23-h11.webp" alt="" width="256" height="256" loading="lazy"></li>
           <li title="Jackalope, case 1090: opposed sphere, Re = 1.4 × 10⁴"><img src="img/zoo/zoo-24-mascot.webp" alt="" width="256" height="256" loading="lazy"></li>
         </ul>
-        <figcaption>Bodies from 24 of its cases, colored by surface pressure.</figcaption>
+        <figcaption>Some of its bodies, colored by pressure coefficient, from −1.2 (blue) to 1.2 (red).</figcaption>
       </figure>
     </article>
 
@@ -143,25 +146,26 @@
       <div class="item-text">
         <h3>ISLA</h3>
         <div>
-          <p>A transformer for physics problems that are set by their boundaries, such as steady airflow. On AeroZoo, its velocity and pressure errors are <strong>1.9× and 2.2× lower</strong> than the best baseline’s. Rotate a problem or redraw its mesh, and ISLA’s error changes by at most 1%.</p>
+          <p>A transformer for physics problems that are set by their boundaries, such as steady airflow. On AeroZoo its mean velocity error is 8.2% of the inlet speed, and its velocity and pressure errors are <strong>1.9× and 2.2× lower</strong> than the best baseline’s. Rotate a problem or redraw its mesh, and its error changes by at most 1%.</p>
           <p class="meta">Single-author paper, patent pending, open source in PhysicsNeMo. 2026.</p>
           <p class="links"><a href="https://arxiv.org/abs/2611.17141">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/experimental/models/isla">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/isla.html">Docs</a></p>
         </div>
       </div>
       <figure class="item-figure">
+        <p class="sides"><span>CFD solver</span><span>ISLA</span></p>
         <div class="compare" data-el="compare">
           <figure><div><img src="img/isla/isla-1-sphere-ref.webp" alt="Sphere: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-1-sphere-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Sphere</figcaption></figure>
-          <figure><div><img src="img/isla/isla-2-open-box-ref.webp" alt="Open box: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-2-open-box-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Open box</figcaption></figure>
-          <figure><div><img src="img/isla/isla-4-confined-box-ref.webp" alt="Confined box: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-4-confined-box-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Confined box</figcaption></figure>
+          <figure><div style="--clip:28%"><img src="img/isla/isla-2-open-box-ref.webp" alt="Open box: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-2-open-box-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Open box</figcaption></figure>
+          <figure><div style="--clip:22.5%"><img src="img/isla/isla-4-confined-box-ref.webp" alt="Confined box: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-4-confined-box-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Confined box</figcaption></figure>
           <figure><div><img src="img/isla/isla-5-hemisphere-ref.webp" alt="Hemisphere: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-5-hemisphere-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Hemisphere</figcaption></figure>
-          <figure><div><img src="img/isla/isla-6-duct-ref.webp" alt="Duct: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-6-duct-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Duct</figcaption></figure>
+          <figure><div style="--clip:36%"><img src="img/isla/isla-6-duct-ref.webp" alt="Duct: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-6-duct-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Duct</figcaption></figure>
           <figure><div><img src="img/isla/isla-7-crossflow-ref.webp" alt="Crossflow: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-7-crossflow-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Crossflow</figcaption></figure>
-          <figure><div><img src="img/isla/isla-8-dual-inlet-ref.webp" alt="Dual inlet: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-8-dual-inlet-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Dual inlet</figcaption></figure>
+          <figure><div style="--clip:31%"><img src="img/isla/isla-8-dual-inlet-ref.webp" alt="Dual inlet: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-8-dual-inlet-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Dual inlet</figcaption></figure>
           <div class="compare-key">
-            <p>Seven AeroZoo test cases, each in a different kind of enclosure. <strong>Left of the line, the CFD solver. Right of it, ISLA.</strong> Move across a panel to compare.</p>
+            <p>Seven AeroZoo test cases, each in a different kind of enclosure. <strong>Left of the line, the CFD solver. Right of it, ISLA.</strong> <span class="live-only">Move across a panel to compare.</span> Air enters at the blue edges and leaves at the red ones.</p>
             <label class="sr" for="divider">Position of the line between the solver and ISLA</label>
-            <input type="range" id="divider" min="0" max="100" value="50" data-el="divider">
-            <span class="bar"><span>Air speed ÷ inlet speed</span><i data-el="bar-isla"></i><span class="ticks thirds"><b>0</b><b>1</b><b>2.5</b></span></span>
+            <input class="live-only" type="range" id="divider" min="0" max="100" value="50" data-el="divider">
+            <span class="bar"><span>Air speed ÷ inlet speed</span><i class="isla-speed"></i><span class="ticks thirds"><b>0</b><b>1</b><b>2.5</b></span></span>
           </div>
         </div>
       </figure>
@@ -170,23 +174,26 @@
     <article class="item" id="scaling">
       <div class="item-text">
         <h3>Scaling laws for neural surrogates</h3>
-        <p>What should a training budget buy? More simulations. Keep only 20,000 of each simulation’s millions of volume points, and the error barely moves. Reach the same number of points by dropping simulations instead, and it grows <strong>about 10 times</strong>. Tested on ISLA models of 1.3 million to 1.05 billion parameters.</p>
+        <p>For a neural surrogate, the number of simulations matters far more than the number of points kept from each. Keeping every surface point but only 20,000 volume points per simulation, about 300 times fewer, changes ISLA’s error by at most 2.4%. Dropping simulations to reach the same total multiplies it by <strong>about 10</strong>. The study covers models of 1.3 million to 1.05 billion parameters.</p>
         <p class="meta">“Count the Books, Not the Words,” with Sanjay Choudhry. 2026.</p>
         <p class="links"><a href="https://arxiv.org/abs/2612.25545">Paper</a></p>
       </div>
       <figure class="item-figure">
-        <!-- Data: the paper's Figure 2, width 384 (38M parameters). x: volume points in the training set, 10^5 to 10^10.3. y: error over the full set's, 1 to 13, both log. -->
-        <div class="chart" role="img" aria-label="Chart of error against the number of volume points in the training set. Keeping fewer points in each of 2,011 simulations leaves the error almost flat, down to 200,000 points in all. Keeping fewer simulations raises it to about 11 times as many errors.">
+        <!-- The paper's Figure 2, width 384 (38M parameters), as millions of volume points in the training set: error over the full set's.
+             Fewer simulations: 12580: 1, 3062.8: 1.728, 733.7: 3.801, 196.7: 6.24, 34.44: 10.469, 15.4: 10.891, 10.38: 11.468, 3.649: 11.716.
+             Fewer points: 12580: 1, 3044.7: 1.004, 744.1: 1.014, 201.1: 0.999, 40.22: 1.017, 20.11: 1.011, 6.284: 1.018, 2.011: 1.023, 0.644: 1.13, 0.201: 1.173.
+             left = 100 (log10(points) - 5) / 5.3 %, top = 95 - 26.3 log2(error) %. -->
+        <div class="chart" role="img" aria-label="Chart of error against the number of volume points in the training set. Keeping fewer points from each of 2,011 simulations leaves the error within about 2% down to 2 million points in all. Keeping fewer simulations raises it to nearly 12 times the full dataset’s.">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path class="grid" d="M0 95H100M0 68.7H100M0 42.4H100M0 16.1H100"/>
-            <path class="cases-line" data-el="cases-line"/>
-            <path class="points-line" data-el="points-line"/>
+            <path class="cases-line" d="M96.2 95.0L84.6 74.2L72.9 44.3L62.1 25.5L47.9 5.9L41.3 4.4L38.0 2.4L29.5 1.6"/>
+            <path class="points-line" d="M96.2 95.0L84.6 94.8L73.0 94.5L62.3 95.0L49.1 94.4L43.5 94.6L33.9 94.3L24.6 94.1L15.3 90.4L5.7 88.9"/>
           </svg>
-          <div data-el="chart-dots"></div>
+          <i class="c" style="left:84.6%;top:74.2%"></i><i class="c" style="left:72.9%;top:44.3%"></i><i class="c" style="left:62.1%;top:25.5%"></i><i class="c" style="left:47.9%;top:5.9%"></i><i class="c" style="left:41.3%;top:4.4%"></i><i class="c" style="left:38.0%;top:2.4%"></i><i class="c" style="left:29.5%;top:1.6%"></i><i style="left:96.2%;top:95.0%"></i><i style="left:84.6%;top:94.8%"></i><i style="left:73.0%;top:94.5%"></i><i style="left:62.3%;top:95.0%"></i><i style="left:49.1%;top:94.4%"></i><i style="left:43.5%;top:94.6%"></i><i style="left:33.9%;top:94.3%"></i><i style="left:24.6%;top:94.1%"></i><i style="left:15.3%;top:90.4%"></i><i style="left:5.7%;top:88.9%"></i>
           <b class="y" style="top:95%">1×</b><b class="y" style="top:68.7%">2×</b><b class="y" style="top:42.4%">4×</b><b class="y" style="top:16.1%">8×</b>
           <b class="x" style="left:18.9%">1 million</b><b class="x" style="left:56.6%">100 million</b><b class="x" style="left:94.3%">10 billion</b>
           <span class="tag cases-tag">Fewer simulations,<br>every point kept</span>
-          <span class="tag points-tag">Fewer points in each<br class="narrow-only"> of 2,011 simulations</span>
+          <span class="tag points-tag">Fewer points in each<br>of 2,011 simulations</span>
           <span class="axis-y">Error, relative to the full dataset</span>
         </div>
         <figcaption>Volume points in the training set. One ISLA model size, 38 million parameters.</figcaption>
@@ -195,16 +202,16 @@
 
     <div class="pair">
       <article class="small" id="mesh">
-        <img src="img/work/mesh.webp" alt="" width="1120" height="700" loading="lazy">
+        <figure><img src="img/work/mesh.webp" alt="A cloud of points around a car, a truss bridge of line segments, a car surface of triangles, and a bracket of tetrahedra" width="1120" height="700" loading="lazy"><figcaption>Points, line segments, triangles, and tetrahedra.</figcaption></figure>
         <h3>PhysicsNeMo-Mesh</h3>
-        <p>Points, curves, surfaces, and volumes as PyTorch tensors, on the GPU and differentiable, in any number of dimensions. On a 17.7-million-triangle car, operations run 6 to 1,068× faster than on a 72-thread CPU, mostly with VTK; the median is <strong>198×</strong>.</p>
+        <p>A library that holds simulation meshes as PyTorch tensors, so that mesh operations run on the GPU and can be differentiated, in any number of dimensions. On a 17.7-million-triangle car, 18 operations run a median of <strong>198× faster</strong> on one GB200 GPU than on a 72-thread CPU, mostly with VTK.</p>
         <p class="meta">With Corey Adams, Negin Sobhani, and Sanjay Choudhry. 2026.</p>
         <p class="links"><a href="https://arxiv.org/abs/2610.39072">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/mesh">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/user-guide/mesh.html">Guide</a></p>
       </article>
       <article class="small" id="globe">
-        <img src="img/work/globe.webp" alt="" width="720" height="450" loading="lazy">
+        <figure><img src="img/work/globe.webp" alt="Air speed around an airfoil: fast above and below it, slow at its nose and in its wake" width="720" height="450" loading="lazy"><figcaption>Air speed around an airfoil, predicted by GLOBE.</figcaption></figure>
         <h3>GLOBE</h3>
-        <p>A neural network built like a boundary-element method, with learned kernels and only 117,000 parameters. Its pressure error (MSE) on the AirfRANS benchmark is <strong>about 50× lower</strong> than that of the best neural surrogate published before it, in November 2025.</p>
+        <p>A neural network built like a boundary-element method, with learned kernels and only 117,000 parameters. On AirfRANS’s full split, its pressure error (MSE) is <strong>about 50× lower</strong> than the best neural surrogate’s published before it (November 2025).</p>
         <p class="meta">NeurIPS 2026. Single-author paper, patent pending.</p>
         <p class="links"><a href="https://arxiv.org/abs/2511.15856">Paper</a> <a href="https://openreview.net/forum?id=YvUcvzejJe">Reviews</a> <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/globe.html">Docs</a></p>
       </article>
@@ -216,16 +223,17 @@
     <div class="wrap">
       <div class="lab-head">
         <h2>NeuralFoil, live in your browser</h2>
-        <p>My neural network for airfoils learned from XFoil, the standard airfoil code since the 1980s, and answers 8 to 1,000 times faster at equal accuracy. Pull on the wing section below, and watch its lift and drag follow.</p>
+        <p>NeuralFoil is a neural network I trained on XFoil, the standard airfoil code since the 1980s. It is 8 to 1,000 times faster at equal accuracy. <span class="live-only">Pull on the wing section below, and watch its lift and drag follow.</span></p>
       </div>
-      <div class="lab-grid">
+      <figure class="lab-still"><img src="img/airfoil.webp" alt="Air flowing around an airfoil: suction above it in blue, pressure below its nose in red, and a thin boundary layer in amber" width="1360" height="596" loading="lazy"><figcaption>The NACA 4412 airfoil at 4°, as a still: the live figure could not run here.</figcaption></figure>
+      <div class="lab-grid" data-el="grid">
         <div class="lab-canvas" data-el="canvas">
           <canvas data-el="gl"></canvas><canvas data-el="ink"></canvas>
-          <p class="lab-hint">Drag the surface</p>
-          <p class="lab-stall">Stalled: the network’s forces hold, but this flow picture is only a sketch.</p>
-          <noscript><p class="lab-off">This figure needs JavaScript.</p></noscript>
         </div>
-        <div class="lab-space" data-el="lab-space"></div>
+        <div class="lab-space" data-el="lab-space">
+          <p class="lab-hint">Drag the surface</p>
+          <p class="lab-warning" data-el="warning" role="status"></p>
+        </div>
         <div class="lab-side">
           <dl class="readout">
             <div><dt>Lift, C<sub>L</sub></dt><dd data-el="cl">–</dd></div>
@@ -245,14 +253,18 @@
         </div>
         <div class="lab-controls">
           <label>Airfoil <select data-el="preset"></select></label>
-          <label>Angle of attack <output data-el="alpha-value">4.0°</output><input type="range" min="-6" max="16" step="0.1" data-el="alpha"></label>
-          <label>Reynolds number <output data-el="re-value">1,000,000</output><input type="range" min="4.7" max="7.3" step="0.02" data-el="re"></label>
+          <div><label for="alpha">Angle of attack</label> <output for="alpha" data-el="alpha-value">4.0°</output><input type="range" id="alpha" min="-6" max="16" step="0.1" data-el="alpha"></div>
+          <div><label for="re">Reynolds number</label> <output for="re" data-el="re-value">1,000,000</output><input type="range" id="re" min="4.7" max="7.3" step="0.02" data-el="re"></div>
           <button type="button" class="go" data-el="optimize">Find a shape with less drag</button>
-          <button type="button" class="plain" data-el="reset">Reset</button>
+          <div class="lab-buttons">
+            <button type="button" class="plain" data-el="reset">Reset</button>
+            <button type="button" class="plain" data-el="save" title="Coordinates in Selig format, for XFOIL or CAD">Save .dat</button>
+            <button type="button" class="plain" data-el="pause">Pause</button>
+          </div>
           <p class="lab-status" data-el="status" role="status"></p>
         </div>
       </div>
-      <p class="lab-note">The network predicts the forces and the boundary layer (drawn in amber), in <span data-el="speed">0.2 ms</span> per analysis on your device. A panel method then computes the flow outside: blue is suction, red is high pressure.</p>
+      <p class="lab-note">The network predicts the forces and the boundary layer (in amber)<span class="live-only">, in <span data-el="speed">0.2 ms</span> per analysis on your device</span>. <span class="picture-only">A panel method then computes the flow outside: blue is suction, red is high pressure.</span> The drag savings hold up in XFoil itself: over <a href="https://github.com/peterdsharpe/peterdsharpe.github.io/blob/master/scripts/check_with_xfoil.mjs">22 test cases</a>, the median is 28% from the network and 27% from XFoil.</p>
       <p class="links"><a href="https://arxiv.org/abs/2503.16323">Paper</a> <a href="https://github.com/peterdsharpe/NeuralFoil">Code</a></p>
     </div>
   </section>
@@ -262,13 +274,13 @@
     <div class="rows">
       <article>
         <h3><a href="https://github.com/pytorch/tensordict">TensorDict</a></h3>
-        <p>PyTorch’s container for treating a whole dictionary of tensors as one tensor. It sits under TorchRL, Isaac Lab, NeMo-RL, and verl.</p>
+        <p>PyTorch’s container for treating a whole dictionary of tensors as one tensor. TorchRL, Isaac Lab, NeMo-RL, and verl depend on it.</p>
         <p class="role">Lead maintainer and release manager</p>
         <p class="use"><strong data-n="tensordict.total">28 million</strong> downloads, used by <a href="https://github.com/pytorch/tensordict/network/dependents"><span data-n="tensordict.dependents">2,100</span> GitHub repositories</a></p>
       </article>
       <article>
         <h3><a href="https://github.com/NVIDIA/physicsnemo">PhysicsNeMo</a></h3>
-        <p>NVIDIA’s open-source framework for building and training physics-AI models. My Mesh, ISLA, and GLOBE are part of it.</p>
+        <p>NVIDIA’s open-source framework for building and training physics-AI models. PhysicsNeMo-Mesh, ISLA, and GLOBE are part of it.</p>
         <p class="role">#1 contributor</p>
         <p class="use"><strong data-n="physicsnemo.stars">4,400</strong> GitHub stars</p>
       </article>
@@ -293,7 +305,7 @@
       <picture class="portrait"><source srcset="img/portrait.webp" type="image/webp"><img src="img/portrait.jpg" alt="Peter Sharpe, smiling, in front of autumn leaves" width="640" height="640" loading="lazy"></picture>
       <div class="about-text">
         <p>I came to machine learning from aircraft design. At MIT I led the aircraft design of <a href="https://youtu.be/CyTzx9UCvyo">Dawn One</a>, a solar airplane with a 90-foot wingspan for studying the stratosphere, and the optimization and aerodynamics of Firefly, a rocket-powered drone designed for Mach 0.8. At MIT Lincoln Laboratory I was the lead developer of the propeller design code, and worked on the <a href="https://news.mit.edu/2022/lincoln-laboratory-inventions-win-rd-100-awards-0921">toroidal propeller</a>, a quieter design whose team won an R&amp;D 100 Award.</p>
-        <p>My <a href="https://dspace.mit.edu/handle/1721.1/157809">PhD</a> asked why so few engineers use modern design optimization, and set out to make it practical. AeroSandbox and NeuralFoil came out of it.</p>
+        <p>In my <a href="https://dspace.mit.edu/handle/1721.1/157809">PhD</a> I asked why so few engineers use modern design optimization, and worked to make it practical. AeroSandbox and NeuralFoil came out of it.</p>
         <p>Outside work I climb, sail, cycle, make music, fly gliders and RC airplanes, and paint the occasional goose.</p>
       </div>
       <dl class="path">
@@ -301,21 +313,21 @@
         <div><dt>2024</dt><dd><strong>Pasteur Labs</strong>, Scientific Machine Learning Research Engineer</dd></div>
         <div><dt>2019 – 24</dt><dd><strong>MIT</strong>, PhD in Computational Science and Engineering, SM in Aeronautics and Astronautics; NDSEG and NSF Fellow</dd></div>
         <div><dt>2020 – 24</dt><dd>Design optimization for <strong>Commonwealth Fusion Systems</strong>, <strong>Beta Technologies</strong>, and <strong>Electra</strong>, during graduate school</dd></div>
-        <div><dt>2016 – 19</dt><dd><strong>MIT Lincoln Laboratory</strong>, <strong>SpaceX</strong>, <strong>NASA JPL</strong></dd></div>
+        <div><dt>2016 – 19</dt><dd><strong>MIT Lincoln Laboratory</strong>; internships at <strong>SpaceX</strong> and <strong>NASA JPL</strong></dd></div>
         <div><dt>2014 – 18</dt><dd><strong>Washington University in St. Louis</strong>, BS in Mechanical Engineering</dd></div>
       </dl>
     </div>
-    <ul class="photos">
-      <li><img src="img/photos/glider.webp" alt="Peter in the front seat of a glider in a hangar, with a friend behind him" width="960" height="720" loading="lazy"></li>
-      <li><img src="img/photos/firefly.webp" alt="Rendering of Firefly, a small white rocket-powered drone, over a coastline" width="960" height="720" loading="lazy"></li>
-      <li><img src="img/photos/goose.webp" alt="Watercolor of a Canada goose in a meadow, beside a box of paints" width="960" height="720" loading="lazy"></li>
-    </ul>
+    <div class="photos">
+      <figure><img src="img/photos/glider.webp" alt="Peter in the front seat of a glider in a hangar, with a friend behind him" width="960" height="720" loading="lazy"><figcaption>In a glider, still in its hangar</figcaption></figure>
+      <figure><img src="img/photos/firefly.webp" alt="A small white rocket-powered drone over a coastline" width="960" height="720" loading="lazy"><figcaption>Firefly, in a rendering</figcaption></figure>
+      <figure><img src="img/photos/goose.webp" alt="Watercolor of a Canada goose in a meadow, beside a box of paints" width="960" height="720" loading="lazy"><figcaption>A goose</figcaption></figure>
+    </div>
   </section>
 </main>
 
 <footer class="wrap foot">
   <p>Peter Sharpe, Boston. <a href="mailto:peterdsharpe@gmail.com">peterdsharpe@gmail.com</a></p>
-  <p>No frameworks, trackers, or requests to other sites. <a href="https://github.com/peterdsharpe/peterdsharpe.github.io">Source</a></p>
+  <p><a href="https://github.com/peterdsharpe/peterdsharpe.github.io">Source of this site</a></p>
 </footer>
 </body>
 </html>

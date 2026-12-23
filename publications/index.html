@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../css/site.css">
   <script>try { const t = localStorage.getItem('ps-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
   <script type="module" src="../js/publications.js"></script>
+  <noscript><style>.theme, .links button { display: none; }</style></noscript>
   <script type="speculationrules">{ "prerender": [{ "where": { "href_matches": "/" }, "eagerness": "moderate" }] }</script>
 </head>
 <body class="plain-page">
@@ -36,100 +37,258 @@
 <section>
 <h2>Physics-AI, machine learning, and engineering design</h2>
 <ol class="pubs">
-<li id="sharpe2026globe"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2511.15856">GLOBE: Accurate Surrogates for Boundary-Driven PDEs via Domain-Inspired Architectures and Equivariance</a></h3>
-<p class="authors"><strong>Peter Sharpe</strong></p>
-<p class="meta">NeurIPS 2026</p>
-<p class="summary">A neural field built like a boundary-element method, with learned kernels. With 117,000 parameters it reaches about 50× lower pressure error (MSE) on AirfRANS than the best surrogate published before it.</p>
-<p class="links"><a href="https://arxiv.org/abs/2511.15856">Paper</a> <a href="https://openreview.net/forum?id=YvUcvzejJe">OpenReview</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/models/globe">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/globe.html">Docs</a> <button type="button" data-cite="sharpe2026globe">Copy BibTeX</button></p></div></li>
 <li id="sharpe2026scaling"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2612.25545">Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics</a></h3>
 <p class="authors"><strong>Peter D. Sharpe</strong> and Sanjay Choudhry</p>
 <p class="meta">arXiv, 2026</p>
-<p class="summary">Scaling laws for neural surrogates, from 1.3 million to 1.05 billion parameters. The unit of data is the simulation: more of them keep helping, while more points in each, or a wider model, soon do not.</p>
-<p class="links"><a href="https://arxiv.org/abs/2612.25545">Paper</a> <button type="button" data-cite="sharpe2026scaling">Copy BibTeX</button></p></div></li>
+<p class="summary">Scaling laws for neural surrogates, from 1.3 million to 1.05 billion parameters. Adding simulations keeps lowering the error. Adding points from each one, or widening the model, soon stops helping.</p>
+<p class="links"><a href="https://arxiv.org/abs/2612.25545">Paper</a> <button type="button" data-bib="@misc{sharpe2026scaling,
+  title         = {Count the Books, Not the Words: Scaling Laws for Neural {PDE} Surrogates in Physics},
+  author        = {Peter D. Sharpe and Sanjay Choudhry},
+  year          = {2026},
+  eprint        = {2612.25545},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.25545}
+}">Copy BibTeX</button></p></div></li>
 <li id="jing2026faster"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2612.23272">Faster or Better? What a Fixed Geometry Input Buys Neural Surrogates</a></h3>
 <p class="authors">Cheng Jing, Kaustubh Tangsali, <strong>Peter D. Sharpe</strong>, Mohammad Amin Nabian, Kookjin Lee, and Sanjay Choudhry</p>
 <p class="meta">arXiv, 2026</p>
-<p class="summary">What does it buy a surrogate to be told more about the shape? Mostly speed: a large gain early in training that is nearly gone by the end.</p>
-<p class="links"><a href="https://arxiv.org/abs/2612.23272">Paper</a> <button type="button" data-cite="jing2026faster">Copy BibTeX</button></p></div></li>
+<p class="summary">On 399 car shapes, a richer geometry input lowers the error by 37% early in training, but by under 4% at the end.</p>
+<p class="links"><a href="https://arxiv.org/abs/2612.23272">Paper</a> <button type="button" data-bib="@misc{jing2026faster,
+  title         = {Faster or Better? {What} a Fixed Geometry Input Buys Neural Surrogates},
+  author        = {Cheng Jing and Kaustubh Tangsali and Peter D. Sharpe and Mohammad Amin Nabian and Kookjin Lee and Sanjay Choudhry},
+  year          = {2026},
+  eprint        = {2612.23272},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CE},
+  url           = {https://arxiv.org/abs/2612.23272}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2026isla"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2611.17141">ISLA: A Coordinate-Free, Measure-Weighted Transformer for Boundary-Driven PDEs</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong></p>
 <p class="meta">arXiv, 2026</p>
-<p class="summary">A transformer for boundary-driven physics whose answer does not depend on how the problem is rotated, scaled, or meshed. On AeroZoo its velocity and pressure errors are 1.9× and 2.2× lower than the best baseline’s.</p>
-<p class="links"><a href="https://arxiv.org/abs/2611.17141">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/experimental/models/isla">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/isla.html">Docs</a> <button type="button" data-cite="sharpe2026isla">Copy BibTeX</button></p></div></li>
+<p class="summary">A transformer for boundary-driven physics, built so that rotating, rescaling, or remeshing a problem barely changes its error. On AeroZoo its velocity and pressure errors are 1.9× and 2.2× lower than the best baseline’s.</p>
+<p class="links"><a href="https://arxiv.org/abs/2611.17141">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/experimental/models/isla">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/isla.html">Docs</a> <button type="button" data-bib="@misc{sharpe2026isla,
+  title         = {{ISLA}: A Coordinate-Free, Measure-Weighted Transformer for Boundary-Driven {PDEs}},
+  author        = {Peter Sharpe},
+  year          = {2026},
+  eprint        = {2611.17141},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.17141}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2026aerozoo"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2611.17152">AeroZoo: A Benchmark of Well-Posed Flow Problems for Foundation Models of Aerodynamics</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong>*, Carmelo Gonzales*, Corey Adams, Mohammadmehdi Ataei, and Sanjay Choudhry (*co-leads)</p>
 <p class="meta">arXiv, 2026</p>
-<p class="summary">3,815 solved 3D airflow problems, each with its own shape, enclosure, boundary conditions, and Reynolds number, with splits that test generalization.</p>
-<p class="links"><a href="https://arxiv.org/abs/2611.17152">Paper</a> <a href="https://huggingface.co/datasets/nvidia/AeroZoo">Dataset</a> <button type="button" data-cite="sharpe2026aerozoo">Copy BibTeX</button></p></div></li>
+<p class="summary">3,815 solved 3D airflow problems across seven families of shapes and eight kinds of enclosure, with splits that test generalization.</p>
+<p class="links"><a href="https://arxiv.org/abs/2611.17152">Paper</a> <a href="https://huggingface.co/datasets/nvidia/AeroZoo">Dataset</a> <button type="button" data-bib="@misc{sharpe2026aerozoo,
+  title         = {{AeroZoo}: A Benchmark of Well-Posed Flow Problems for Foundation Models of Aerodynamics},
+  author        = {Peter Sharpe and Carmelo Gonzales and Corey Adams and Mohammadmehdi Ataei and Sanjay Choudhry},
+  year          = {2026},
+  eprint        = {2611.17152},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.17152}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2026physicsnemomesh"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2610.39072">PhysicsNeMo-Mesh: GPU-Native Meshes and Simulation Cases for Physics AI</a></h3>
 <p class="authors"><strong>Peter D. Sharpe</strong>, Corey Adams, Negin Sobhani, and Sanjay Choudhry</p>
 <p class="meta">arXiv, 2026</p>
 <p class="summary">Meshes as differentiable GPU tensors, in any number of dimensions. On a 17.7-million-triangle car, the median operation runs 198× faster than on a 72-thread CPU.</p>
-<p class="links"><a href="https://arxiv.org/abs/2610.39072">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/mesh">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/user-guide/mesh.html">Guide</a> <button type="button" data-cite="sharpe2026physicsnemomesh">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://arxiv.org/abs/2610.39072">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/mesh">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/user-guide/mesh.html">Guide</a> <button type="button" data-bib="@misc{sharpe2026physicsnemomesh,
+  title         = {{PhysicsNeMo-Mesh}: {GPU}-Native Meshes and Simulation Cases for Physics {AI}},
+  author        = {Peter D. Sharpe and Corey Adams and Negin Sobhani and Sanjay Choudhry},
+  year          = {2026},
+  eprint        = {2610.39072},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.comp-ph},
+  url           = {https://arxiv.org/abs/2610.39072}
+}">Copy BibTeX</button></p></div></li>
+<li id="sharpe2026globe"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2511.15856">GLOBE: Accurate Surrogates for Boundary-Driven PDEs via Domain-Inspired Architectures and Equivariance</a></h3>
+<p class="authors"><strong>Peter Sharpe</strong></p>
+<p class="meta">NeurIPS 2026</p>
+<p class="summary">A neural field built like a boundary-element method, with learned kernels. With 117,000 parameters it reaches about 50× lower pressure error (MSE) on AirfRANS’s full split than the best surrogate published before it.</p>
+<p class="links"><a href="https://arxiv.org/abs/2511.15856">Paper</a> <a href="https://openreview.net/forum?id=YvUcvzejJe">OpenReview</a> <a href="https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/models/globe">Code</a> <a href="https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/globe.html">Docs</a> <button type="button" data-bib="@inproceedings{sharpe2026globe,
+  title         = {{GLOBE}: Accurate Surrogates for Boundary-Driven {PDEs} via Domain-Inspired Architectures and Equivariance},
+  author        = {Peter Sharpe},
+  booktitle     = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year          = {2026},
+  eprint        = {2511.15856},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://openreview.net/forum?id=YvUcvzejJe}
+}">Copy BibTeX</button></p></div></li>
 <li id="ashton2026hiliftaeroml"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2605.19565">HiLiftAeroML: A High-Fidelity Computational Fluid Dynamics Dataset for High-Lift Aircraft Aerodynamics</a></h3>
 <p class="authors">Neil Ashton, Adam Clark, Konrad Goc, Liam Heidt, Christopher Ivey, Rahul Agrawal, Sanjeeb T. Bose, Corey Adams, <strong>Peter Sharpe</strong>, Daniel Leibovici, Semih Akkurt, Sheel Nidhan, Rishi Ranade, and Jean Kossaifi</p>
 <p class="meta">arXiv, 2026</p>
 <p class="summary">1,800 wall-modeled large-eddy simulations of an airliner with its flaps and slats out, 300 to 500 million cells each.</p>
-<p class="links"><a href="https://arxiv.org/abs/2605.19565">Paper</a> <a href="https://huggingface.co/datasets/nvidia/HiLiftAeroML">Dataset</a> <button type="button" data-cite="ashton2026hiliftaeroml">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://arxiv.org/abs/2605.19565">Paper</a> <a href="https://huggingface.co/datasets/nvidia/HiLiftAeroML">Dataset</a> <button type="button" data-bib="@misc{ashton2026hiliftaeroml,
+  title         = {{HiLiftAeroML}: A High-Fidelity Computational Fluid Dynamics Dataset for High-Lift Aircraft Aerodynamics},
+  author        = {Neil Ashton and Adam Clark and Konrad Goc and Liam Heidt and Christopher Ivey and Rahul Agrawal and Sanjeeb T. Bose and Corey Adams and Peter Sharpe and Daniel Leibovici and Semih Akkurt and Sheel Nidhan and Rishi Ranade and Jean Kossaifi},
+  year          = {2026},
+  eprint        = {2605.19565},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.flu-dyn},
+  url           = {https://arxiv.org/abs/2605.19565}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2025nanpropagation"><span class="year">2025</span><div><h3><a href="https://arxiv.org/abs/2507.23186">NaN-Propagation: A Novel Method for Sparsity Detection in Black-Box Computational Functions</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong></p>
 <p class="meta">arXiv, 2025</p>
 <p class="summary">Finds which outputs of a black-box code depend on which inputs, by feeding it NaNs and seeing where they come out.</p>
-<p class="links"><a href="https://arxiv.org/abs/2507.23186">Paper</a> <button type="button" data-cite="sharpe2025nanpropagation">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://arxiv.org/abs/2507.23186">Paper</a> <button type="button" data-bib="@misc{sharpe2025nanpropagation,
+  title         = {{NaN}-Propagation: A Novel Method for Sparsity Detection in Black-Box Computational Functions},
+  author        = {Peter Sharpe},
+  year          = {2025},
+  eprint        = {2507.23186},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2507.23186}
+}">Copy BibTeX</button></p></div></li>
 <li id="tangsali2025benchmarking"><span class="year">2025</span><div><h3><a href="https://arxiv.org/abs/2507.10747">A Benchmarking Framework for AI models in Automotive Aerodynamics</a></h3>
 <p class="authors">Kaustubh Tangsali, Rishikesh Ranade, Mohammad Amin Nabian, Alexey Kamenev, <strong>Peter Sharpe</strong>, Neil Ashton, Ram Cherukuri, and Sanjay Choudhry</p>
 <p class="meta">NeurIPS 2025, Machine Learning and the Physical Sciences Workshop</p>
-<p class="links"><a href="https://arxiv.org/abs/2507.10747">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo-cfd">Code</a> <button type="button" data-cite="tangsali2025benchmarking">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://arxiv.org/abs/2507.10747">Paper</a> <a href="https://github.com/NVIDIA/physicsnemo-cfd">Code</a> <button type="button" data-bib="@misc{tangsali2025benchmarking,
+  title         = {A Benchmarking Framework for {AI} models in Automotive Aerodynamics},
+  author        = {Kaustubh Tangsali and Rishikesh Ranade and Mohammad Amin Nabian and Alexey Kamenev and Peter Sharpe and Neil Ashton and Ram Cherukuri and Sanjay Choudhry},
+  year          = {2025},
+  eprint        = {2507.10747},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2507.10747},
+  note          = {NeurIPS 2025 Workshop on Machine Learning and the Physical Sciences}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2025transient"><span class="year">2025</span><div><h3><a href="https://arxiv.org/abs/2503.15766">Accelerating Transient CFD through Machine Learning-Based Flow Initialization</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong>, Rishikesh Ranade, Kaustubh Tangsali, Mohammad Amin Nabian, Ram Cherukuri, and Sanjay Choudhry</p>
 <p class="meta">arXiv, 2025</p>
 <p class="summary">Starting a transient CFD simulation from a neural network’s guess halves the time it needs to converge, on a 17-million-cell car.</p>
-<p class="links"><a href="https://arxiv.org/abs/2503.15766">Paper</a> <button type="button" data-cite="sharpe2025transient">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://arxiv.org/abs/2503.15766">Paper</a> <button type="button" data-bib="@misc{sharpe2025transient,
+  title         = {Accelerating Transient {CFD} through Machine Learning-Based Flow Initialization},
+  author        = {Peter Sharpe and Rishikesh Ranade and Kaustubh Tangsali and Mohammad Amin Nabian and Ram Cherukuri and Sanjay Choudhry},
+  year          = {2025},
+  eprint        = {2503.15766},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2503.15766}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2025neuralfoil"><span class="year">2025</span><div><h3><a href="https://arxiv.org/abs/2503.16323">NeuralFoil: An Airfoil Aerodynamics Analysis Tool Using Physics-Informed Machine Learning</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong> and R. John Hansman</p>
 <p class="meta">arXiv, 2025</p>
 <p class="summary">Airfoil analysis by a small, physics-informed neural network, 8 to 1,000× faster than XFoil at equal accuracy.</p>
-<p class="links"><a href="https://arxiv.org/abs/2503.16323">Paper</a> <a href="https://github.com/peterdsharpe/NeuralFoil">Code</a> <a href="../#airfoil">Try it</a> <button type="button" data-cite="sharpe2025neuralfoil">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://arxiv.org/abs/2503.16323">Paper</a> <a href="https://github.com/peterdsharpe/NeuralFoil">Code</a> <a href="../#airfoil">Try it</a> <button type="button" data-bib="@misc{sharpe2025neuralfoil,
+  title         = {{NeuralFoil}: An Airfoil Aerodynamics Analysis Tool Using Physics-Informed Machine Learning},
+  author        = {Peter Sharpe and R. John Hansman},
+  year          = {2025},
+  eprint        = {2503.16323},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.flu-dyn},
+  url           = {https://arxiv.org/abs/2503.16323}
+}">Copy BibTeX</button></p></div></li>
 <li id="mathesius2025rocket"><span class="year">2025</span><div><h3><a href="https://doi.org/10.2514/1.A36168">End-to-End Differentiable Model for Optimization of Rocket-Powered Vehicles Including Plume Radiant Emission</a></h3>
 <p class="authors">Kelly J. Mathesius, <strong>Peter D. Sharpe</strong>, and R. John Hansman</p>
 <p class="meta">Journal of Spacecraft and Rockets, 2025</p>
-<p class="links"><a href="https://doi.org/10.2514/1.A36168">Paper</a> <button type="button" data-cite="mathesius2025rocket">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/1.A36168">Paper</a> <button type="button" data-bib="@article{mathesius2025rocket,
+  title   = {End-to-End Differentiable Model for Optimization of Rocket-Powered Vehicles Including Plume Radiant Emission},
+  author  = {Kelly J. Mathesius and Peter D. Sharpe and R. John Hansman},
+  journal = {Journal of Spacecraft and Rockets},
+  volume  = {62},
+  number  = {3},
+  pages   = {774--784},
+  year    = {2025},
+  doi     = {10.2514/1.A36168}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2024flightdata"><span class="year">2024</span><div><h3><a href="https://doi.org/10.2514/6.2024-1306">Physics-Informed Regression and Uncertainty Quantification of Aircraft Performance from Minimal Flight Data</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong> and R. John Hansman</p>
 <p class="meta">AIAA SciTech 2024</p>
-<p class="links"><a href="https://doi.org/10.2514/6.2024-1306">Paper</a> <a href="https://github.com/peterdsharpe/aircraft-polar-reconstruction-from-flight-test">Code</a> <button type="button" data-cite="sharpe2024flightdata">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/6.2024-1306">Paper</a> <a href="https://github.com/peterdsharpe/aircraft-polar-reconstruction-from-flight-test">Code</a> <button type="button" data-bib="@inproceedings{sharpe2024flightdata,
+  title     = {Physics-Informed Regression and Uncertainty Quantification of Aircraft Performance from Minimal Flight Data},
+  author    = {Peter Sharpe and R. John Hansman},
+  booktitle = {{AIAA} {SCITECH} 2024 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2024},
+  doi       = {10.2514/6.2024-1306}
+}">Copy BibTeX</button></p></div></li>
 <li id="dewald2024integrated"><span class="year">2024</span><div><h3>An Integrated Vehicle, Payload, and Trajectory Optimization Framework for Stratospheric Solar Aircraft</h3>
 <p class="authors">Annick Dewald, <strong>Peter Sharpe</strong>, and R. John Hansman</p>
 <p class="meta">AIAA SciTech 2024</p>
-<p class="links"><button type="button" data-cite="dewald2024integrated">Copy BibTeX</button></p></div></li>
+<p class="links"><button type="button" data-bib="@inproceedings{dewald2024integrated,
+  title     = {An Integrated Vehicle, Payload, and Trajectory Optimization Framework for Stratospheric Solar Aircraft},
+  author    = {Annick Dewald and Peter Sharpe and R. John Hansman},
+  booktitle = {{AIAA} {SCITECH} 2024 Forum},
+  year      = {2024}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2023tailerons"><span class="year">2023</span><div><h3><a href="https://doi.org/10.2514/6.2023-3951">Tailerons for Aeroelastic Stability and Control of Flexible Wings</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong>, F. Demet Ulker, and Mark Drela</p>
 <p class="meta">AIAA Aviation 2023</p>
-<p class="links"><a href="https://doi.org/10.2514/6.2023-3951">Paper</a> <a href="https://youtu.be/5o0JoXeiw8A">Video</a> <button type="button" data-cite="sharpe2023tailerons">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/6.2023-3951">Paper</a> <a href="https://youtu.be/5o0JoXeiw8A">Video</a> <button type="button" data-bib="@inproceedings{sharpe2023tailerons,
+  title     = {Tailerons for Aeroelastic Stability and Control of Flexible Wings},
+  author    = {Peter Sharpe and F. Demet Ulker and Mark Drela},
+  booktitle = {{AIAA} {AVIATION} 2023 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2023},
+  doi       = {10.2514/6.2023-3951}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2022corecomponents"><span class="year">2022</span><div><h3><a href="https://doi.org/10.2514/6.2022-3937">Core Components of an Optimization Framework for Engineering Systems based on Automatic Differentiation</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong> and R. John Hansman</p>
 <p class="meta">AIAA Aviation 2022</p>
-<p class="links"><a href="https://doi.org/10.2514/6.2022-3937">Paper</a> <button type="button" data-cite="sharpe2022corecomponents">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/6.2022-3937">Paper</a> <button type="button" data-bib="@inproceedings{sharpe2022corecomponents,
+  title     = {Core Components of an Optimization Framework for Engineering Systems based on Automatic Differentiation},
+  author    = {Peter Sharpe and R. John Hansman},
+  booktitle = {{AIAA} {AVIATION} 2022 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2022},
+  doi       = {10.2514/6.2022-3937}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2021missionspace"><span class="year">2021</span><div><h3><a href="https://doi.org/10.2514/6.2021-2451">An Optimization Approach to Mapping the Feasible Mission Space of a High-Altitude Long-Endurance Solar Aircraft</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong>, Annick J. Dewald, and R. John Hansman</p>
 <p class="meta">AIAA Aviation 2021</p>
-<p class="links"><a href="https://doi.org/10.2514/6.2021-2451">Paper</a> <button type="button" data-cite="sharpe2021missionspace">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/6.2021-2451">Paper</a> <button type="button" data-bib="@inproceedings{sharpe2021missionspace,
+  title     = {An Optimization Approach to Mapping the Feasible Mission Space of a High-Altitude Long-Endurance Solar Aircraft},
+  author    = {Peter Sharpe and Annick J. Dewald and R. John Hansman},
+  booktitle = {{AIAA} {AVIATION} 2021 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2021},
+  doi       = {10.2514/6.2021-2451}
+}">Copy BibTeX</button></p></div></li>
 <li id="quigley2021reduced"><span class="year">2021</span><div><h3>Reduced Acoustic Signature Propellers</h3>
 <p class="authors">Keegan Quigley, Ryan Fontaine, …, <strong>Peter Sharpe</strong></p>
 <p class="meta">AIAA Defense 2021</p>
-<p class="links"><button type="button" data-cite="quigley2021reduced">Copy BibTeX</button></p></div></li>
+<p class="links"><button type="button" data-bib="@misc{quigley2021reduced,
+  title  = {Reduced Acoustic Signature Propellers},
+  author = {Keegan Quigley and Ryan Fontaine and others},
+  year   = {2021},
+  note   = {AIAA Defense 2021, Advanced Prototypes Session. Peter Sharpe is a co-author}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2019propellerwing"><span class="year">2019</span><div><h3><a href="https://doi.org/10.2514/6.2019-3691">Numerical Analysis of Propeller-Wing Interaction in Aircraft with Distributed Electric Propulsion</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong> and Ramesh K. Agarwal</p>
 <p class="meta">AIAA Aviation 2019</p>
-<p class="links"><a href="https://doi.org/10.2514/6.2019-3691">Paper</a> <button type="button" data-cite="sharpe2019propellerwing">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/6.2019-3691">Paper</a> <button type="button" data-bib="@inproceedings{sharpe2019propellerwing,
+  title     = {Numerical Analysis of Propeller-Wing Interaction in Aircraft with Distributed Electric Propulsion},
+  author    = {Peter Sharpe and Ramesh K. Agarwal},
+  booktitle = {{AIAA} Aviation 2019 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2019},
+  doi       = {10.2514/6.2019-3691}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2019wingtip"><span class="year">2019</span><div><h3><a href="https://doi.org/10.2514/6.2019-1091">Conceptual and Numerical Analysis of Active Wingtip Vortex Cancellation in Propeller-Driven Electric Aircraft</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong> and Ramesh K. Agarwal</p>
 <p class="meta">AIAA SciTech 2019</p>
-<p class="links"><a href="https://doi.org/10.2514/6.2019-1091">Paper</a> <button type="button" data-cite="sharpe2019wingtip">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/6.2019-1091">Paper</a> <button type="button" data-bib="@inproceedings{sharpe2019wingtip,
+  title     = {Conceptual and Numerical Analysis of Active Wingtip Vortex Cancellation in Propeller-Driven Electric Aircraft},
+  author    = {Peter Sharpe and Ramesh K. Agarwal},
+  booktitle = {{AIAA} Scitech 2019 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2019},
+  doi       = {10.2514/6.2019-1091}
+}">Copy BibTeX</button></p></div></li>
 <li id="flaherty2018helical"><span class="year">2018</span><div><h3><a href="https://doi.org/10.2514/6.2018-4183">Helical Droplet Heat Exchanger: A Novel Thermal Management Device</a></h3>
 <p class="authors">William P. Flaherty, Ryan Fontaine, <strong>Peter Sharpe</strong></p>
 <p class="meta">AIAA Aviation 2018</p>
-<p class="links"><a href="https://doi.org/10.2514/6.2018-4183">Paper</a> <button type="button" data-cite="flaherty2018helical">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.2514/6.2018-4183">Paper</a> <button type="button" data-bib="@inproceedings{flaherty2018helical,
+  title     = {Helical Droplet Heat Exchanger: A Novel Thermal Management Device},
+  author    = {William P. Flaherty and Ryan Fontaine and Peter Sharpe},
+  booktitle = {2018 Joint Thermophysics and Heat Transfer Conference},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2018},
+  doi       = {10.2514/6.2018-4183}
+}">Copy BibTeX</button></p></div></li>
 </ol>
 </section>
 <section>
@@ -138,15 +297,33 @@
 <li id="sharpe2024thesis"><span class="year">2024</span><div><h3><a href="https://dspace.mit.edu/handle/1721.1/157809">Accelerating Practical Engineering Design Optimization with Computational Graph Transformations</a></h3>
 <p class="authors"><strong>Peter D. Sharpe</strong></p>
 <p class="meta">PhD thesis, MIT, 2024</p>
-<p class="links"><a href="https://dspace.mit.edu/handle/1721.1/157809">Thesis</a> <button type="button" data-cite="sharpe2024thesis">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://dspace.mit.edu/handle/1721.1/157809">Thesis</a> <button type="button" data-bib="@phdthesis{sharpe2024thesis,
+  title  = {Accelerating Practical Engineering Design Optimization with Computational Graph Transformations},
+  author = {Peter D. Sharpe},
+  school = {Massachusetts Institute of Technology},
+  year   = {2024},
+  url    = {https://dspace.mit.edu/handle/1721.1/157809}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2023propellerpatent"><span class="year">2023</span><div><h3><a href="https://patents.google.com/patent/US11593534B2/en">Propeller Design Systems and Methods</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong>, Keegan Quigley, Thomas Sebastian, Joseph Belarge, Ryan Fontaine, and David Maurer</p>
 <p class="meta">U.S. Patent 11,593,534, 2023</p>
-<p class="links"><a href="https://patents.google.com/patent/US11593534B2/en">Patent</a> <button type="button" data-cite="sharpe2023propellerpatent">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://patents.google.com/patent/US11593534B2/en">Patent</a> <button type="button" data-bib="@misc{sharpe2023propellerpatent,
+  title  = {Propeller Design Systems and Methods},
+  author = {Peter Sharpe and Keegan Quigley and Thomas Sebastian and Joseph Belarge and Ryan Fontaine and David Maurer},
+  year   = {2023},
+  note   = {U.S. Patent 11,593,534 B2, assigned to the Massachusetts Institute of Technology},
+  url    = {https://patents.google.com/patent/US11593534B2/en}
+}">Copy BibTeX</button></p></div></li>
 <li id="sharpe2021aerosandbox"><span class="year">2021</span><div><h3><a href="https://dspace.mit.edu/handle/1721.1/140023">AeroSandbox: A Differentiable Framework for Aircraft Design Optimization</a></h3>
 <p class="authors"><strong>Peter Sharpe</strong></p>
 <p class="meta">SM thesis, MIT, 2021</p>
-<p class="links"><a href="https://dspace.mit.edu/handle/1721.1/140023">Thesis</a> <a href="https://github.com/peterdsharpe/AeroSandbox">Code</a> <button type="button" data-cite="sharpe2021aerosandbox">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://dspace.mit.edu/handle/1721.1/140023">Thesis</a> <a href="https://github.com/peterdsharpe/AeroSandbox">Code</a> <button type="button" data-bib="@mastersthesis{sharpe2021aerosandbox,
+  title  = {{AeroSandbox}: A Differentiable Framework for Aircraft Design Optimization},
+  author = {Peter Sharpe},
+  school = {Massachusetts Institute of Technology},
+  year   = {2021},
+  url    = {https://dspace.mit.edu/handle/1721.1/140023}
+}">Copy BibTeX</button></p></div></li>
 </ol>
 </section>
 <section>
@@ -155,35 +332,93 @@
 <li id="stover2026transition"><span class="year">2026</span><div><h3><a href="https://arxiv.org/abs/2607.04258">A 3D-Printed Millimeter-Wave Inline Waveguide-to-Coplanar-Waveguide Transition to Enable Dense Spectrometer Arrays for Intensity Mapping Surveys</a></h3>
 <p class="authors">Austin Stover, Juliang Li, <strong>Peter Sharpe</strong>, Morgana Iacocca, Audrey Scott, Jessica Zebrowski, and Jeff McMahon</p>
 <p class="meta">arXiv, 2026</p>
-<p class="links"><a href="https://arxiv.org/abs/2607.04258">Paper</a> <button type="button" data-cite="stover2026transition">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://arxiv.org/abs/2607.04258">Paper</a> <button type="button" data-bib="@misc{stover2026transition,
+  title         = {A {3D}-Printed Millimeter-Wave Inline Waveguide-to-Coplanar-Waveguide Transition to Enable Dense Spectrometer Arrays for Intensity Mapping Surveys},
+  author        = {Austin Stover and Juliang Li and Peter Sharpe and Morgana Iacocca and Audrey Scott and Jessica Zebrowski and Jeff McMahon},
+  year          = {2026},
+  eprint        = {2607.04258},
+  archivePrefix = {arXiv},
+  primaryClass  = {astro-ph.IM},
+  url           = {https://arxiv.org/abs/2607.04258}
+}">Copy BibTeX</button></p></div></li>
 <li id="stover2026hivis"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1117/12.3105242">In-line waveguide-to-chip transitions for the high-density vertical integrated spectrometers (HI-VIS) focal plane</a></h3>
 <p class="authors">Austin Stover, Juliang Li, <strong>Peter Sharpe</strong>, Morgana Iacocca, Jessica Zebrowski, and Jeffrey McMahon</p>
 <p class="meta">SPIE Astronomical Telescopes + Instrumentation 2026</p>
-<p class="links"><a href="https://doi.org/10.1117/12.3105242">Paper</a> <button type="button" data-cite="stover2026hivis">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.1117/12.3105242">Paper</a> <button type="button" data-bib="@inproceedings{stover2026hivis,
+  title     = {In-line waveguide-to-chip transitions for the high-density vertical integrated spectrometers ({HI-VIS}) focal plane},
+  author    = {Austin Stover and Juliang Li and Peter Sharpe and Morgana Iacocca and Jessica Zebrowski and Jeffrey McMahon},
+  booktitle = {Millimeter, Submillimeter, and Far-Infrared Detectors and Instrumentation for Astronomy {XIII}},
+  publisher = {SPIE},
+  pages     = {172},
+  year      = {2026},
+  doi       = {10.1117/12.3105242}
+}">Copy BibTeX</button></p></div></li>
 <li id="alvi2026interaction"><span class="year">2026</span><div><h3>The interaction between bird flight styles and their airfoil aerodynamics</h3>
 <p class="authors">F. Alvi, H. A. Zhu, …, <strong>Peter Sharpe</strong>, C. Harvey</p>
 <p class="meta">SICB Annual Meeting 2026</p>
-<p class="links"><button type="button" data-cite="alvi2026interaction">Copy BibTeX</button></p></div></li>
+<p class="links"><button type="button" data-bib="@misc{alvi2026interaction,
+  title  = {The interaction between bird flight styles and their airfoil aerodynamics},
+  author = {F. Alvi and H. A. Zhu and others},
+  year   = {2026},
+  note   = {SICB Annual Meeting. Peter Sharpe is a co-author}
+}">Copy BibTeX</button></p></div></li>
 <li id="vanreen2025wingsails"><span class="year">2025</span><div><h3><a href="https://doi.org/10.3390/jmse13101998">Reducing Aerodynamic Interference Through Layout Optimization of Symmetrically Cambered Wingsails: A Comparative Study of In-Line and Parallel Configurations</a></h3>
 <p class="authors">Stephan van Reen, Jianfeng Lin, Jiqiang Niu, <strong>Peter Sharpe</strong>, Xiaodong Li, and Hua-Dong Yao</p>
 <p class="meta">Journal of Marine Science and Engineering, 2025</p>
-<p class="links"><a href="https://doi.org/10.3390/jmse13101998">Paper</a> <button type="button" data-cite="vanreen2025wingsails">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.3390/jmse13101998">Paper</a> <button type="button" data-bib="@article{vanreen2025wingsails,
+  title   = {Reducing Aerodynamic Interference Through Layout Optimization of Symmetrically Cambered Wingsails: A Comparative Study of In-Line and Parallel Configurations},
+  author  = {van Reen, Stephan and Lin, Jianfeng and Niu, Jiqiang and Sharpe, Peter and Li, Xiaodong and Yao, Hua-Dong},
+  journal = {Journal of Marine Science and Engineering},
+  volume  = {13},
+  number  = {10},
+  pages   = {1998},
+  year    = {2025},
+  doi     = {10.3390/jmse13101998}
+}">Copy BibTeX</button></p></div></li>
 <li id="vanreen2025omae"><span class="year">2025</span><div><h3><a href="https://doi.org/10.1115/OMAE2025-155321">Aerodynamic Optimization of In-Line and Parallel Layouts for Symmetric Cambered Wingsail Installation</a></h3>
 <p class="authors">Stephan van Reen, Heng Zhu, Jianfeng Lin, Jiqiang Niu, <strong>Peter Sharpe</strong>, and Hua-Dong Yao</p>
 <p class="meta">ASME Ocean, Offshore and Arctic Engineering 2025</p>
-<p class="links"><a href="https://doi.org/10.1115/OMAE2025-155321">Paper</a> <button type="button" data-cite="vanreen2025omae">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.1115/OMAE2025-155321">Paper</a> <button type="button" data-bib="@inproceedings{vanreen2025omae,
+  title     = {Aerodynamic Optimization of In-Line and Parallel Layouts for Symmetric Cambered Wingsail Installation},
+  author    = {van Reen, Stephan and Zhu, Heng and Lin, Jianfeng and Niu, Jiqiang and Sharpe, Peter and Yao, Hua-Dong},
+  booktitle = {Volume 3: Ocean Engineering; Polar and Arctic Sciences and Technology},
+  publisher = {American Society of Mechanical Engineers},
+  pages     = {V003T06A006},
+  year      = {2025},
+  doi       = {10.1115/OMAE2025-155321}
+}">Copy BibTeX</button></p></div></li>
 <li id="li2024densely"><span class="year">2024</span><div><h3>A Densely Sampled Integral Field Spectrometer to Enable Millimeter-Wave Line Intensity Mapping Surveys</h3>
 <p class="authors">Juliang Li, <strong>Peter Sharpe</strong>, et al.</p>
 <p class="meta">Applied Superconductivity Conference 2024</p>
-<p class="links"><button type="button" data-cite="li2024densely">Copy BibTeX</button></p></div></li>
+<p class="links"><button type="button" data-bib="@misc{li2024densely,
+  title  = {A Densely Sampled Integral Field Spectrometer to Enable Millimeter-Wave Line Intensity Mapping Surveys},
+  author = {Juliang Li and Peter Sharpe and others},
+  year   = {2024},
+  note   = {Applied Superconductivity Conference}
+}">Copy BibTeX</button></p></div></li>
 <li id="stover2024vis"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1117/12.3021460">The Vertical Integrated Spectrometer (VIS) focal plane: orders of magnitude improvement in mm-wave Line Intensity Mapping (LIM) with an inline waveguide-to-on-chip transition</a></h3>
 <p class="authors">Austin R. Stover, <strong>Peter D. Sharpe</strong>, Juliang Li, Audrey P. Scott, Jessica A. Zebrowski, and Jeffrey J. McMahon</p>
 <p class="meta">SPIE Astronomical Telescopes + Instrumentation 2024</p>
-<p class="links"><a href="https://doi.org/10.1117/12.3021460">Paper</a> <button type="button" data-cite="stover2024vis">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.1117/12.3021460">Paper</a> <button type="button" data-bib="@inproceedings{stover2024vis,
+  title     = {The Vertical Integrated Spectrometer ({VIS}) focal plane: orders of magnitude improvement in mm-wave {Line} {Intensity} {Mapping} ({LIM}) with an inline waveguide-to-on-chip transition},
+  author    = {Austin R. Stover and Peter D. Sharpe and Juliang Li and Audrey P. Scott and Jessica A. Zebrowski and Jeffrey J. McMahon},
+  booktitle = {Millimeter, Submillimeter, and Far-Infrared Detectors and Instrumentation for Astronomy {XII}},
+  publisher = {SPIE},
+  pages     = {16},
+  year      = {2024},
+  doi       = {10.1117/12.3021460}
+}">Copy BibTeX</button></p></div></li>
 <li id="gaubatz2023hydrogen"><span class="year">2023</span><div><h3><a href="https://doi.org/10.1109/FES57669.2023.10182543">Estimating the Energy Demand of a Hydrogen-Based Long-Haul Air Transportation Network</a></h3>
 <p class="authors">Julia Gaubatz, Estelle Martin, Ayaka Miyamoto, Blanca Murga, <strong>Peter Sharpe</strong>, Marek Travnik, Allison Tsay, Z. Juju Wang, and R. John Hansman</p>
 <p class="meta">IEEE Future Energy Solutions 2023</p>
-<p class="links"><a href="https://doi.org/10.1109/FES57669.2023.10182543">Paper</a> <button type="button" data-cite="gaubatz2023hydrogen">Copy BibTeX</button></p></div></li>
+<p class="links"><a href="https://doi.org/10.1109/FES57669.2023.10182543">Paper</a> <button type="button" data-bib="@inproceedings{gaubatz2023hydrogen,
+  title     = {Estimating the Energy Demand of a Hydrogen-Based Long-Haul Air Transportation Network},
+  author    = {Julia Gaubatz and Estelle Martin and Ayaka Miyamoto and Blanca Murga and Peter Sharpe and Marek Travnik and Allison Tsay and Z. Juju Wang and R. John Hansman},
+  booktitle = {2023 International Conference on Future Energy Solutions ({FES})},
+  pages     = {1--6},
+  year      = {2023},
+  doi       = {10.1109/FES57669.2023.10182543}
+}">Copy BibTeX</button></p></div></li>
 </ol>
 </section>
 </main>

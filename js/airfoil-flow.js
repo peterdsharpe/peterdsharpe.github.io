@@ -167,12 +167,12 @@ export class AirfoilFlow {
   }
 
   /** Moves the streaks by dt (chords at the freestream speed) and draws one frame. */
-  draw(dt, dpr, still) {
+  draw(dt, dpr) {
     const { gl, canvas } = this;
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.field);
     if (dt > 0 || !this.born) {
-      for (let i = this.born ? 1 : still ? 40 : 90; i > 0; i--) this.move(this.born ? dt : 0.02); // the first frame starts from a settled crowd
+      for (let i = this.born ? 1 : 90; i > 0; i--) this.move(this.born ? dt : 0.02); // the first frame starts from a settled crowd
       this.born = true;
     }
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -184,7 +184,7 @@ export class AirfoilFlow {
     const s = this.streakProgram;
     gl.useProgram(s.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform4fv(s.u.uRegion, this.region); gl.uniform4fv(s.u.uView, this.view);
-    gl.uniform2f(s.u.uRes, canvas.width, canvas.height); gl.uniform1f(s.u.uWide, 1.15 * dpr); gl.uniform1f(s.u.uTime, still ? 2.2 * TRAIL_TIME : TRAIL_TIME);
+    gl.uniform2f(s.u.uRes, canvas.width, canvas.height); gl.uniform1f(s.u.uWide, 1.15 * dpr); gl.uniform1f(s.u.uTime, TRAIL_TIME);
     gl.bindVertexArray(this.states[0].draw);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 2 * (TRAIL + 1), this.count);
     gl.bindVertexArray(null);
