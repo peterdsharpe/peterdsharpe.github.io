@@ -119,11 +119,11 @@
               </div>
               <p>
                 A boundary-integral-inspired neural field architecture for steady, boundary-driven PDEs
-                with exact Euclidean equivariance, discretization and unit invariance, non-watertight
+                with built-in Euclidean equivariance, discretization and unit invariance, non-watertight
                 mesh support, and <em>O</em>(<em>N</em> log <em>N</em>) GPU dual-tree far-field
                 communication. On the <a href="https://arxiv.org/abs/2212.07564">AirfRANS</a> Full
-                benchmark, a ~117k-parameter model reaches about 50x lower pressure MSE than the
-                strongest published ML surrogate (48x volume, 46x surface vs. enf2enf), and roughly
+                benchmark, a ~117k-parameter model reaches about 50x lower pressure MSE than the best
+                ML surrogate published before it (48x volume, 46x surface vs. enf2enf), and roughly
                 200-550x lower error than the original AirfRANS baselines across fields, while scaling
                 to full 3D car meshes.
               </p>
@@ -381,7 +381,7 @@
             <div>
               <a class="pub-title" href="https://arxiv.org/abs/2503.15766">Accelerating Transient CFD through Machine Learning-Based Flow Initialization</a>
               <div class="pub-authors"><strong>Peter Sharpe</strong> et al.</div>
-              <div class="pub-venue">arXiv:2503.15766 (5-13x speedup in transient CFD convergence)</div>
+              <div class="pub-venue">arXiv:2503.15766 (2x faster transient CFD convergence; 5-13x in later runs)</div>
             </div>
           </li>
           <li class="pub-item">
