@@ -96,7 +96,7 @@ figcaption { margin-top: 14px; }
 .compare img + img { clip-path: inset(0 0 0 var(--at)); }
 .compare figure > div::after { content: ''; position: absolute; inset: 0 auto 0 var(--at); width: 2px; margin-left: -1px; background: var(--amber); }
 .compare figure figcaption { margin-top: 4px; text-align: center; }
-.compare-key { display: grid; align-content: center; gap: 12px; margin: 0; padding-left: 10px; cursor: default; }
+.compare-key { display: grid; align-content: center; gap: 12px; padding-left: 10px; color: var(--soft); font-size: 15px; line-height: 1.5; cursor: default; }
 .compare-key strong { color: var(--ink); }
 .compare-key .bar i { width: 100%; }
 .thirds { position: relative; }

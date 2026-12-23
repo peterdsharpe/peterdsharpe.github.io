@@ -94,15 +94,16 @@ in float vSide, vHalf, vAlpha; out vec4 o;
 void main() { float a = 0.72 * vAlpha * clamp(vHalf - abs(vSide), 0.0, 1.0); o = vec4(vec3(0.93, 0.96, 1.0) * a, a); }`;
 
 export class AirfoilFlow {
-  constructor(canvas, background, count) {
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+  static async create(canvas, background, count) {
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, failIfMajorPerformanceCaveat: true });
     if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) throw new Error('no WebGL2 float targets');
-    Object.assign(this, { canvas, gl, count, seed: 1 });
+    const programs = await Promise.all([program(gl, QUAD_VS, FIELD_FS), program(gl, QUAD_VS, PRESSURE_FS), program(gl, STREAK_VS, STREAK_FS), program(gl, MOVE_VS, 'out vec4 o; void main() { o = vec4(0.0); }', ['vState'])]);
+    return new AirfoilFlow(canvas, gl, background, count, programs);
+  }
+
+  constructor(canvas, gl, background, count, [fieldProgram, pressureProgram, streakProgram, moveProgram]) {
+    Object.assign(this, { canvas, gl, count, fieldProgram, pressureProgram, streakProgram, moveProgram, seed: 1 });
     this.bg = [0, 2, 4].map((i) => parseInt(background.slice(1 + i, 3 + i), 16) / 255);
-    this.fieldProgram = program(gl, QUAD_VS, FIELD_FS);
-    this.pressureProgram = program(gl, QUAD_VS, PRESSURE_FS);
-    this.streakProgram = program(gl, STREAK_VS, STREAK_FS);
-    this.moveProgram = this.transform();
     this.segments = this.texture(gl.NEAREST);
     this.field = this.texture(gl.LINEAR);
     this.target = gl.createFramebuffer();
@@ -120,21 +121,6 @@ export class AirfoilFlow {
     gl.bindVertexArray(null);
     gl.bindBuffer(gl.ARRAY_BUFFER, null); // a buffer that is still bound here may not take feedback
     this.feedback = gl.createTransformFeedback();
-  }
-
-  transform() {
-    const { gl } = this;
-    const p = gl.createProgram();
-    for (const [type, src] of [[gl.VERTEX_SHADER, MOVE_VS], [gl.FRAGMENT_SHADER, 'out vec4 o; void main() { o = vec4(0.0); }']]) {
-      const s = gl.createShader(type); gl.shaderSource(s, `#version 300 es\nprecision highp float;\n${src}`); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-      gl.attachShader(p, s);
-    }
-    gl.transformFeedbackVaryings(p, ['vState'], gl.INTERLEAVED_ATTRIBS);
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const u = Object.fromEntries(['uDt', 'uSeed', 'uField', 'uRegion'].map((k) => [k, gl.getUniformLocation(p, k)]));
-    return { p, u, a: (name) => gl.getAttribLocation(p, name) };
   }
 
   texture(filter) {

@@ -21,10 +21,11 @@ const xCD = (cd) => BOX.b[0] + (cd / 0.03) * (BOX.b[1] - BOX.b[0]);
 export async function startAirfoil(root, { still, background, weights }) {
   const $ = (name) => root.querySelector(`[data-el="${name}"]`);
   const box = $('canvas'), space = $('lab-space'), glCanvas = $('gl'), ink = $('ink'), pen = ink.getContext('2d');
-  const nf = await loadNeuralFoil(weights);
+  const [nf, flow] = await Promise.all([
+    loadNeuralFoil(weights),
+    AirfoilFlow.create(glCanvas, background, innerWidth < 700 ? 500 : 1700).catch((e) => { console.info('Airfoil flow picture off:', e.message); glCanvas.remove(); return null; }),
+  ]);
   const panel = new PanelMethod(120);
-  let flow = null;
-  try { flow = new AirfoilFlow(glCanvas, background, innerWidth < 700 ? 500 : 1700); } catch (e) { console.info('Airfoil flow picture off:', e.message); glCanvas.remove(); }
 
   let preset, shape, alpha = START.alpha, Re = START.re, ghost = null, result = null, polar = null;
   let newShape = true, newPoint = true, newPolar = true, frameCount = 0, job = null, hover = null, grab = null;

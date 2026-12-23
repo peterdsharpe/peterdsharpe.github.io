@@ -32,7 +32,7 @@ async function hero() {
       ? { x, y, w: s.width, h: s.height, fill: 0.86, quiet: { axis: 'y', from: y - 30, to: y + 50, level: 0.12 } }
       : { x: x - 0.02 * c.width, y: y + 0.07 * s.height, w: s.width, h: 0.9 * s.height, fill: 0.84, quiet: { axis: 'x', from: x - 110, to: x + 130, level: 0.1 } };
   };
-  const view = new FlowView(canvas, { background: STAGE, frame, still });
+  const view = await FlowView.create(canvas, { background: STAGE, frame, still });
   views.push(view);
   const buttons = CASES.map((c) => Object.assign(document.createElement('button'), { type: 'button', textContent: c.name }));
   const show = async (i) => {

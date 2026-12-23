@@ -90,31 +90,32 @@ export async function loadScene(url, signal) {
   return { head, get };
 }
 
-/** Each streamline as a ribbon: every point twice (left, right), its ends repeated so that neighbours can be read at a fixed offset. */
+/** Each streamline as a ribbon: every point twice (left, right), its ends repeated so that neighbors can be read at a fixed offset. */
 function ribbons(head, get) {
   const start = get('lineStart'), cls = get('lineClass'), pos = get('linePos'), speed = get('lineSpeed'), tau = get('lineTau');
   const nl = head.lines.count, np = head.lines.points;
   const verts = new ArrayBuffer((np + 2 * nl) * 2 * 12), u16 = new Uint16Array(verts), u8 = new Uint8Array(verts);
-  const idx = new Uint32Array((np - nl) * 6);
-  const span = head.lines.hi.map((h, i) => (h - head.lines.lo[i]) / 65535);
+  const idx = new Uint32Array((np - nl) * 6), arc = new Float32Array(np);
+  const [sx, sy, sz] = head.lines.hi.map((h, i) => (h - head.lines.lo[i]) / 65535);
   let v = 0, k = 0;
   for (let l = 0; l < nl; l++) {
-    const a = start[l], b = start[l + 1], phase = Math.floor(((l * 0.61803399) % 1) * 256);
-    const arc = new Float32Array(b - a);
+    const a = start[l], b = start[l + 1], phase = ((l * 0.61803399) % 1) * 256, opacity = 255 * CLASS_ALPHA[cls[l]];
+    arc[a] = 0;
     for (let i = a + 1; i < b; i++) {
-      arc[i - a] = arc[i - a - 1] + Math.hypot(...[0, 1, 2].map((c) => (pos[3 * i + c] - pos[3 * i - 3 + c]) * span[c]));
+      const dx = (pos[3 * i] - pos[3 * i - 3]) * sx, dy = (pos[3 * i + 1] - pos[3 * i - 2]) * sy, dz = (pos[3 * i + 2] - pos[3 * i - 1]) * sz;
+      arc[i] = arc[i - 1] + Math.sqrt(dx * dx + dy * dy + dz * dz);
     }
-    const len = arc[arc.length - 1] || 1, ends = Math.min(0.7, 0.25 * len);
+    const len = arc[b - 1] || 1, ends = Math.min(0.7, 0.25 * len);
     for (let i = a - 1; i <= b; i++) {
-      const j = Math.min(Math.max(i, a), b - 1), s = arc[j - a];
-      const fade = Math.min(s / ends, (len - s) / ends, 1);
+      const j = i < a ? a : i >= b ? b - 1 : i, fade = Math.min(arc[j] / ends, (len - arc[j]) / ends, 1);
       for (let side = 0; side < 2; side++, v++) {
-        u16.set([pos[3 * j], pos[3 * j + 1], pos[3 * j + 2], tau[j]], 6 * v);
-        u8.set([speed[j], 255 * side, 255 * fade * fade * (3 - 2 * fade) * CLASS_ALPHA[cls[l]], phase], 12 * v + 8);
+        const w = 6 * v, c = 12 * v;
+        u16[w] = pos[3 * j]; u16[w + 1] = pos[3 * j + 1]; u16[w + 2] = pos[3 * j + 2]; u16[w + 3] = tau[j];
+        u8[c + 8] = speed[j]; u8[c + 9] = 255 * side; u8[c + 10] = opacity * fade * fade * (3 - 2 * fade); u8[c + 11] = phase;
       }
       if (i >= a && i < b - 1) { // two triangles to the next point; indices count from the first real point
         const q = v - 4;
-        idx.set([q, q + 1, q + 2, q + 2, q + 1, q + 3], k); k += 6;
+        idx[k++] = q; idx[k++] = q + 1; idx[k++] = q + 2; idx[k++] = q + 2; idx[k++] = q + 1; idx[k++] = q + 3;
       }
     }
   }
@@ -123,13 +124,16 @@ function ribbons(head, get) {
 
 export class FlowView {
   /** `frame()` gives the CSS-pixel box, relative to the canvas, where the body belongs, and the side where text needs quiet. */
-  constructor(canvas, { frame, background, still = false }) {
-    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
-    if (!gl) throw new Error('no WebGL2');
-    Object.assign(this, { canvas, gl, frame, still, yaw: 0, pitch: 0, bar: [-1, 1], dyaw: 0, dpitch: 0, t: 0, fade: 0, sway: 0, scene: null, dpr: Math.min(devicePixelRatio || 1, 2) });
+  static async create(canvas, options) {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
+    if (!gl) throw new Error('no WebGL2 on a GPU'); // the page then shows a still
+    const [body, line] = await Promise.all([program(gl, BODY_VS, BODY_FS), program(gl, LINE_VS, LINE_FS)]);
+    return new FlowView(canvas, gl, { ...options, body, line });
+  }
+
+  constructor(canvas, gl, { frame, background, body, line, still = false }) {
+    Object.assign(this, { canvas, gl, frame, body, line, still, yaw: 0, pitch: 0, bar: [-1, 1], dyaw: 0, dpitch: 0, t: 0, fade: 0, sway: 0, scene: null, dpr: Math.min(devicePixelRatio || 1, 2) });
     this.bg = [0, 2, 4].map((i) => parseInt(background.slice(1 + i, 3 + i), 16) / 255);
-    this.body = program(gl, BODY_VS, BODY_FS);
-    this.line = program(gl, LINE_VS, LINE_FS);
     this.pressure = rampTexture(gl, PRESSURE);
     this.speed = rampTexture(gl, SPEED);
     this.loop = animate(canvas, (dt, ms) => this.tick(dt, ms), still);
@@ -228,12 +232,14 @@ export class FlowView {
     this.draw();
   }
 
-  /** Drops the resolution when frames come too slowly (small or busy GPUs). */
+  /** Drops the resolution when frames come too slowly (small or busy GPUs), and in the end stops the motion. */
   pace(ms) {
-    if (ms > 200) return;
+    if (ms > 250) return;
     this.slow = (this.slow ?? 0) * 0.95 + (ms > 26 ? 0.05 : 0);
     this.count = (this.count ?? 0) + 1;
-    if (this.count > 60 && this.slow > 0.6 && this.dpr > 0.75) { this.dpr *= 0.75; this.count = 0; this.slow = 0; this.resize(); }
+    if (this.count < 60 || this.slow < 0.6) return;
+    this.count = this.slow = 0;
+    if (this.dpr > 0.75) { this.dpr *= 0.75; this.resize(); } else this.pause(true);
   }
 
   draw() {

@@ -1,20 +1,27 @@
 // Small WebGL2 helpers shared by the two live figures.
 
-/** Compiles and links a program; `p.u.name` are its uniform locations. */
-export function program(gl, vs, fs) {
+/**
+ * Compiles and links a program without holding up the page: the driver works in the background where it can, and this waits.
+ * Resolves to {p, u, a}: the program, its uniform locations by name, and a lookup for its attributes. `feedback` lists the
+ * outputs to capture.
+ */
+export async function program(gl, vs, fs, feedback) {
   const p = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+  const shaders = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([type, src]) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, `#version 300 es\nprecision highp float;\n${src}`);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s));
     gl.attachShader(p, s);
-  }
+    return s;
+  });
+  if (feedback) gl.transformFeedbackVaryings(p, feedback, gl.INTERLEAVED_ATTRIBS);
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 10));
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(shaders.map((s) => gl.getShaderInfoLog(s)).join('') || gl.getProgramInfoLog(p));
   const u = {};
   for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
-    const name = gl.getActiveUniform(p, i).name.replace('[0]', '');
+    const { name } = gl.getActiveUniform(p, i);
     u[name] = gl.getUniformLocation(p, name);
   }
   return { p, u, a: (name) => gl.getAttribLocation(p, name) };

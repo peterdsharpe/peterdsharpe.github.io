@@ -18,6 +18,8 @@
   <meta property="og:image:alt" content="Streamlines around a jackalope, colored by surface pressure, beside the name Peter Sharpe">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/flow/jackalope.bin.gz" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/flow3d.js">
   <link rel="stylesheet" href="css/site.css">
   <script>try { const t = localStorage.getItem('ps-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
   <noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
@@ -73,7 +75,7 @@
       <div class="hero-text">
         <h1>Peter Sharpe</h1>
         <p class="lede">I design neural networks that predict airflow and other physics for engineers, build the datasets and GPU software behind them, and study how they scale.</p>
-        <p>At NVIDIA, I’m the <a href="https://github.com/NVIDIA/physicsnemo/graphs/contributors">#1 contributor</a> to PhysicsNeMo. I’m also the lead maintainer of PyTorch’s <a href="https://github.com/pytorch/tensordict">TensorDict</a>, downloaded <span data-n="tensordict.month">1.8 million</span> times a month, and the author of <a href="https://github.com/peterdsharpe/AeroSandbox">AeroSandbox</a>, the most-downloaded Python framework for aircraft design. PhD, MIT.</p>
+        <p>At NVIDIA, I’m the <a href="https://github.com/NVIDIA/physicsnemo/graphs/contributors">#1 contributor</a> to PhysicsNeMo, its open-source framework for physics-AI. I’m also the lead maintainer of PyTorch’s <a href="https://github.com/pytorch/tensordict">TensorDict</a>, downloaded <span data-n="tensordict.month">1.8 million</span> times a month, and the author of <a href="https://github.com/peterdsharpe/AeroSandbox">AeroSandbox</a>, the most-downloaded Python framework for aircraft design. PhD, MIT.</p>
         <ul class="contact">
           <li><a href="mailto:peterdsharpe@gmail.com">Email</a></li>
           <li><a href="https://scholar.google.com/citations?user=2nHAAw8AAAAJ">Google Scholar</a></li>
@@ -108,30 +110,30 @@
       </div>
       <figure class="item-figure">
         <ul class="zoo">
-          <li title="Blender bluff, case 20: ground-effect box, Re = 2.5 × 10³"><img src="img/zoo/zoo-01-h20.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Procedural cars, case 586: open box, Re = 2.9 × 10⁷"><img src="img/zoo/zoo-02-cars.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blobs, case 24: open box, Re = 8.1 × 10⁵"><img src="img/zoo/zoo-03-blobs.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Zero-to-CAD, case 298: open box, Re = 2.8 × 10⁷"><img src="img/zoo/zoo-04-cad.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Streamlined, case 41: opposed sphere, Re = 5 × 10⁷"><img src="img/zoo/zoo-05-s41.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blender bluff, case 220: opposed sphere, Re = 1.7 × 10⁷"><img src="img/zoo/zoo-06-h220.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Procedural cars, case 2432: open box, Re = 2.1 × 10⁷"><img src="img/zoo/zoo-07-car2432.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blender streamlined, case 825: open box, Re = 4.4 × 10⁵"><img src="img/zoo/zoo-08-bstreamlined.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blender bluff, case 1086: open box, Re = 2.2 × 10⁷"><img src="img/zoo/zoo-09-bluff.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Zero-to-CAD, case 70: open box, Re = 2.3 × 10³"><img src="img/zoo/zoo-10-s70.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Procedural cars, case 377: open box, Re = 4.7 × 10⁷"><img src="img/zoo/zoo-11-car377.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blobs, case 19: opposed sphere, Re = 1.1 × 10³"><img src="img/zoo/zoo-12-s19.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Streamlined, case 58: confined box, Re = 2.8 × 10³"><img src="img/zoo/zoo-13-s58.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Zero-to-CAD, case 398: opposed sphere, Re = 4.7 × 10⁴"><img src="img/zoo/zoo-14-h398.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Procedural cars, case 3377: open box, Re = 8.6 × 10⁷"><img src="img/zoo/zoo-15-car3377.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blender streamlined, case 30: ground-effect box, Re = 6.5 × 10⁶"><img src="img/zoo/zoo-16-s30.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blender bluff, case 744: internal duct, Re = 3.3 × 10⁶"><img src="img/zoo/zoo-17-s744.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Zero-to-CAD, case 92: ground-effect box, Re = 2 × 10⁵"><img src="img/zoo/zoo-18-s92.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Streamlined, case 922: open box, Re = 3.7 × 10⁷"><img src="img/zoo/zoo-19-streamlined.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Procedural cars, case 87: ground-effect box, Re = 3.8 × 10⁶"><img src="img/zoo/zoo-20-s87.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blender bluff, case 29: confined box, Re = 1.8 × 10³"><img src="img/zoo/zoo-21-s29.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Procedural cars, case 895: open box, Re = 1.1 × 10⁷"><img src="img/zoo/zoo-22-car895.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Blender bluff, case 11: symmetry hemisphere, Re = 4.2 × 10⁷"><img src="img/zoo/zoo-23-h11.webp" alt="" width="480" height="480" loading="lazy"></li>
-          <li title="Jackalope, case 1090: opposed sphere, Re = 1.4 × 10⁴"><img src="img/zoo/zoo-24-mascot.webp" alt="" width="480" height="480" loading="lazy"></li>
+          <li title="Blender bluff, case 20: ground-effect box, Re = 2.5 × 10³"><img src="img/zoo/zoo-01-h20.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Procedural cars, case 586: open box, Re = 2.9 × 10⁷"><img src="img/zoo/zoo-02-cars.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blobs, case 24: open box, Re = 8.1 × 10⁵"><img src="img/zoo/zoo-03-blobs.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Zero-to-CAD, case 298: open box, Re = 2.8 × 10⁷"><img src="img/zoo/zoo-04-cad.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Streamlined, case 41: opposed sphere, Re = 5 × 10⁷"><img src="img/zoo/zoo-05-s41.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blender bluff, case 220: opposed sphere, Re = 1.7 × 10⁷"><img src="img/zoo/zoo-06-h220.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Procedural cars, case 2432: open box, Re = 2.1 × 10⁷"><img src="img/zoo/zoo-07-car2432.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blender streamlined, case 825: open box, Re = 4.4 × 10⁵"><img src="img/zoo/zoo-08-bstreamlined.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blender bluff, case 1086: open box, Re = 2.2 × 10⁷"><img src="img/zoo/zoo-09-bluff.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Zero-to-CAD, case 70: open box, Re = 2.3 × 10³"><img src="img/zoo/zoo-10-s70.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Procedural cars, case 377: open box, Re = 4.7 × 10⁷"><img src="img/zoo/zoo-11-car377.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blobs, case 19: opposed sphere, Re = 1.1 × 10³"><img src="img/zoo/zoo-12-s19.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Streamlined, case 58: confined box, Re = 2.8 × 10³"><img src="img/zoo/zoo-13-s58.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Zero-to-CAD, case 398: opposed sphere, Re = 4.7 × 10⁴"><img src="img/zoo/zoo-14-h398.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Procedural cars, case 3377: open box, Re = 8.6 × 10⁷"><img src="img/zoo/zoo-15-car3377.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blender streamlined, case 30: ground-effect box, Re = 6.5 × 10⁶"><img src="img/zoo/zoo-16-s30.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blender bluff, case 744: internal duct, Re = 3.3 × 10⁶"><img src="img/zoo/zoo-17-s744.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Zero-to-CAD, case 92: ground-effect box, Re = 2 × 10⁵"><img src="img/zoo/zoo-18-s92.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Streamlined, case 922: open box, Re = 3.7 × 10⁷"><img src="img/zoo/zoo-19-streamlined.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Procedural cars, case 87: ground-effect box, Re = 3.8 × 10⁶"><img src="img/zoo/zoo-20-s87.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blender bluff, case 29: confined box, Re = 1.8 × 10³"><img src="img/zoo/zoo-21-s29.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Procedural cars, case 895: open box, Re = 1.1 × 10⁷"><img src="img/zoo/zoo-22-car895.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Blender bluff, case 11: symmetry hemisphere, Re = 4.2 × 10⁷"><img src="img/zoo/zoo-23-h11.webp" alt="" width="256" height="256" loading="lazy"></li>
+          <li title="Jackalope, case 1090: opposed sphere, Re = 1.4 × 10⁴"><img src="img/zoo/zoo-24-mascot.webp" alt="" width="256" height="256" loading="lazy"></li>
         </ul>
         <figcaption>Bodies from 24 of its cases, colored by surface pressure.</figcaption>
       </figure>
@@ -155,12 +157,12 @@
           <figure><div><img src="img/isla/isla-6-duct-ref.webp" alt="Duct: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-6-duct-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Duct</figcaption></figure>
           <figure><div><img src="img/isla/isla-7-crossflow-ref.webp" alt="Crossflow: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-7-crossflow-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Crossflow</figcaption></figure>
           <figure><div><img src="img/isla/isla-8-dual-inlet-ref.webp" alt="Dual inlet: air speed from the CFD solver" width="600" height="600" loading="lazy"><img src="img/isla/isla-8-dual-inlet-isla.webp" alt="The same, predicted by ISLA" width="600" height="600" loading="lazy"></div><figcaption>Dual inlet</figcaption></figure>
-          <figcaption class="compare-key">
+          <div class="compare-key">
             <p>Seven AeroZoo test cases, each in a different kind of enclosure. <strong>Left of the line, the CFD solver. Right of it, ISLA.</strong> Move across a panel to compare.</p>
             <label class="sr" for="divider">Position of the line between the solver and ISLA</label>
             <input type="range" id="divider" min="0" max="100" value="50" data-el="divider">
             <span class="bar"><span>Air speed ÷ inlet speed</span><i data-el="bar-isla"></i><span class="ticks thirds"><b>0</b><b>1</b><b>2.5</b></span></span>
-          </figcaption>
+          </div>
         </div>
       </figure>
     </article>
@@ -193,7 +195,7 @@
 
     <div class="pair">
       <article class="small" id="mesh">
-        <img src="img/work/mesh.webp" alt="" width="720" height="450" loading="lazy">
+        <img src="img/work/mesh.webp" alt="" width="1120" height="700" loading="lazy">
         <h3>PhysicsNeMo-Mesh</h3>
         <p>Points, curves, surfaces, and volumes as PyTorch tensors, on the GPU and differentiable, in any number of dimensions. On a 17.7-million-triangle car, operations run 6 to 1,068× faster than on a 72-thread CPU, mostly with VTK; the median is <strong>198×</strong>.</p>
         <p class="meta">With Corey Adams, Negin Sobhani, and Sanjay Choudhry. 2026.</p>
