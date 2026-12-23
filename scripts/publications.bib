@@ -1,0 +1,377 @@
+% Every publication, thesis, and patent on the site. scripts/build_publications.py turns this file into publications/.
+% Fields that start with x- are for the page only and are removed from the BibTeX that visitors copy:
+%   x-venue    how the page names the venue        x-links    "Label URL; Label URL"
+%   x-group    section, if not the first one       x-summary  one sentence on what it found
+%   x-authors  author line, where the .bib has only a partial list
+% Four entries have no public record; their fields come from the CV.
+
+@inproceedings{sharpe2026globe,
+  title     = {{GLOBE}: Accurate Surrogates for Boundary-Driven {PDEs} via Domain-Inspired Architectures and Equivariance},
+  author    = {Peter Sharpe},
+  booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year      = {2026},
+  eprint    = {2511.15856},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url       = {https://openreview.net/forum?id=YvUcvzejJe},
+  x-venue = {NeurIPS 2026},
+  x-links = {Paper https://arxiv.org/abs/2511.15856; OpenReview https://openreview.net/forum?id=YvUcvzejJe; Code https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/models/globe; Docs https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/globe.html},
+  x-summary = {A neural field built like a boundary-element method, with learned kernels. With 117,000 parameters it reaches about 50× lower pressure error (MSE) on AirfRANS than the best surrogate published before it.}
+}
+
+@misc{sharpe2026scaling,
+  title  = {Count the Books, Not the Words: Scaling Laws for Neural {PDE} Surrogates in Physics},
+  author = {Peter D. Sharpe and Sanjay Choudhry},
+  year   = {2026},
+  eprint = {2612.25545},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2612.25545},
+  x-venue = {arXiv, 2026},
+  x-links = {Paper https://arxiv.org/abs/2612.25545},
+  x-summary = {Scaling laws for neural surrogates, from 1.3 million to 1.05 billion parameters. The unit of data is the simulation: more of them keep helping, while more points in each, or a wider model, soon do not.}
+}
+
+@misc{jing2026faster,
+  title  = {Faster or Better? {What} a Fixed Geometry Input Buys Neural Surrogates},
+  author = {Cheng Jing and Kaustubh Tangsali and Peter D. Sharpe and Mohammad Amin Nabian and Kookjin Lee and Sanjay Choudhry},
+  year   = {2026},
+  eprint = {2612.23272},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CE},
+  url    = {https://arxiv.org/abs/2612.23272},
+  x-venue = {arXiv, 2026},
+  x-links = {Paper https://arxiv.org/abs/2612.23272},
+  x-summary = {What does it buy a surrogate to be told more about the shape? Mostly speed: a large gain early in training that is nearly gone by the end.}
+}
+
+@misc{sharpe2026isla,
+  title  = {{ISLA}: A Coordinate-Free, Measure-Weighted Transformer for Boundary-Driven {PDEs}},
+  author = {Peter Sharpe},
+  year   = {2026},
+  eprint = {2611.17141},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2611.17141},
+  x-venue = {arXiv, 2026},
+  x-links = {Paper https://arxiv.org/abs/2611.17141; Code https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/experimental/models/isla; Docs https://docs.nvidia.com/physicsnemo/latest/physicsnemo/api/models/isla.html},
+  x-summary = {A transformer for boundary-driven physics whose answer does not depend on how the problem is rotated, scaled, or meshed. On AeroZoo its velocity and pressure errors are 1.9× and 2.2× lower than the best baseline’s.}
+}
+
+@misc{sharpe2026aerozoo,
+  title  = {{AeroZoo}: A Benchmark of Well-Posed Flow Problems for Foundation Models of Aerodynamics},
+  author = {Peter Sharpe and Carmelo Gonzales and Corey Adams and Mohammadmehdi Ataei and Sanjay Choudhry},
+  year   = {2026},
+  eprint = {2611.17152},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2611.17152},
+  x-venue = {arXiv, 2026},
+  x-coauthors = {equal},
+  x-links = {Paper https://arxiv.org/abs/2611.17152; Dataset https://huggingface.co/datasets/nvidia/AeroZoo},
+  x-summary = {3,815 solved 3D airflow problems, each with its own shape, enclosure, boundary conditions, and Reynolds number, with splits that test generalization.}
+}
+
+@misc{sharpe2026physicsnemomesh,
+  title  = {{PhysicsNeMo-Mesh}: {GPU}-Native Meshes and Simulation Cases for Physics {AI}},
+  author = {Peter D. Sharpe and Corey Adams and Negin Sobhani and Sanjay Choudhry},
+  year   = {2026},
+  eprint = {2610.39072},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.comp-ph},
+  url    = {https://arxiv.org/abs/2610.39072},
+  x-venue = {arXiv, 2026},
+  x-links = {Paper https://arxiv.org/abs/2610.39072; Code https://github.com/NVIDIA/physicsnemo/tree/main/physicsnemo/mesh; Guide https://docs.nvidia.com/physicsnemo/latest/user-guide/mesh.html},
+  x-summary = {Meshes as differentiable GPU tensors, in any number of dimensions. On a 17.7-million-triangle car, the median operation runs 198× faster than on a 72-thread CPU.}
+}
+
+@misc{ashton2026hiliftaeroml,
+  title  = {{HiLiftAeroML}: A High-Fidelity Computational Fluid Dynamics Dataset for High-Lift Aircraft Aerodynamics},
+  author = {Neil Ashton and Adam Clark and Konrad Goc and Liam Heidt and Christopher Ivey and Rahul Agrawal and Sanjeeb T. Bose and Corey Adams and Peter Sharpe and Daniel Leibovici and Semih Akkurt and Sheel Nidhan and Rishi Ranade and Jean Kossaifi},
+  year   = {2026},
+  eprint = {2605.19565},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.flu-dyn},
+  url    = {https://arxiv.org/abs/2605.19565},
+  x-venue = {arXiv, 2026},
+  x-links = {Paper https://arxiv.org/abs/2605.19565; Dataset https://huggingface.co/datasets/nvidia/HiLiftAeroML},
+  x-summary = {1,800 wall-modeled large-eddy simulations of an airliner with its flaps and slats out, 300 to 500 million cells each.}
+}
+
+@misc{sharpe2025nanpropagation,
+  title  = {{NaN}-Propagation: A Novel Method for Sparsity Detection in Black-Box Computational Functions},
+  author = {Peter Sharpe},
+  year   = {2025},
+  eprint = {2507.23186},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2507.23186},
+  x-venue = {arXiv, 2025},
+  x-links = {Paper https://arxiv.org/abs/2507.23186},
+  x-summary = {Finds which outputs of a black-box code depend on which inputs, by feeding it NaNs and seeing where they come out.}
+}
+
+@misc{tangsali2025benchmarking,
+  title  = {A Benchmarking Framework for {AI} models in Automotive Aerodynamics},
+  author = {Kaustubh Tangsali and Rishikesh Ranade and Mohammad Amin Nabian and Alexey Kamenev and Peter Sharpe and Neil Ashton and Ram Cherukuri and Sanjay Choudhry},
+  year   = {2025},
+  eprint = {2507.10747},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2507.10747},
+  note   = {NeurIPS 2025 Workshop on Machine Learning and the Physical Sciences},
+  x-venue = {NeurIPS 2025, Machine Learning and the Physical Sciences Workshop},
+  x-links = {Paper https://arxiv.org/abs/2507.10747; Code https://github.com/NVIDIA/physicsnemo-cfd}
+}
+
+@misc{sharpe2025transient,
+  title  = {Accelerating Transient {CFD} through Machine Learning-Based Flow Initialization},
+  author = {Peter Sharpe and Rishikesh Ranade and Kaustubh Tangsali and Mohammad Amin Nabian and Ram Cherukuri and Sanjay Choudhry},
+  year   = {2025},
+  eprint = {2503.15766},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url    = {https://arxiv.org/abs/2503.15766},
+  x-venue = {arXiv, 2025},
+  x-links = {Paper https://arxiv.org/abs/2503.15766},
+  x-summary = {Starting a transient CFD simulation from a neural network’s guess halves the time it needs to converge, on a 17-million-cell car.}
+}
+
+@misc{sharpe2025neuralfoil,
+  title  = {{NeuralFoil}: An Airfoil Aerodynamics Analysis Tool Using Physics-Informed Machine Learning},
+  author = {Peter Sharpe and R. John Hansman},
+  year   = {2025},
+  eprint = {2503.16323},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.flu-dyn},
+  url    = {https://arxiv.org/abs/2503.16323},
+  x-venue = {arXiv, 2025},
+  x-links = {Paper https://arxiv.org/abs/2503.16323; Code https://github.com/peterdsharpe/NeuralFoil; Try_it ../#airfoil},
+  x-summary = {Airfoil analysis by a small, physics-informed neural network, 8 to 1,000× faster than XFoil at equal accuracy.}
+}
+
+@article{mathesius2025rocket,
+  title   = {End-to-End Differentiable Model for Optimization of Rocket-Powered Vehicles Including Plume Radiant Emission},
+  author  = {Kelly J. Mathesius and Peter D. Sharpe and R. John Hansman},
+  journal = {Journal of Spacecraft and Rockets},
+  volume  = {62},
+  number  = {3},
+  pages   = {774--784},
+  year    = {2025},
+  doi     = {10.2514/1.A36168},
+  x-venue = {Journal of Spacecraft and Rockets, 2025}
+}
+
+@inproceedings{sharpe2024flightdata,
+  title     = {Physics-Informed Regression and Uncertainty Quantification of Aircraft Performance from Minimal Flight Data},
+  author    = {Peter Sharpe and R. John Hansman},
+  booktitle = {{AIAA} {SCITECH} 2024 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2024},
+  doi       = {10.2514/6.2024-1306},
+  x-venue = {AIAA SciTech 2024},
+  x-links = {Code https://github.com/peterdsharpe/aircraft-polar-reconstruction-from-flight-test}
+}
+
+@inproceedings{dewald2024integrated,
+  title     = {An Integrated Vehicle, Payload, and Trajectory Optimization Framework for Stratospheric Solar Aircraft},
+  author    = {Annick Dewald and Peter Sharpe and R. John Hansman},
+  booktitle = {{AIAA} {SCITECH} 2024 Forum},
+  year      = {2024},
+  x-venue = {AIAA SciTech 2024}
+}
+
+@inproceedings{sharpe2023tailerons,
+  title     = {Tailerons for Aeroelastic Stability and Control of Flexible Wings},
+  author    = {Peter Sharpe and F. Demet Ulker and Mark Drela},
+  booktitle = {{AIAA} {AVIATION} 2023 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2023},
+  doi       = {10.2514/6.2023-3951},
+  x-venue = {AIAA Aviation 2023},
+  x-links = {Video https://youtu.be/5o0JoXeiw8A}
+}
+
+@inproceedings{sharpe2022corecomponents,
+  title     = {Core Components of an Optimization Framework for Engineering Systems based on Automatic Differentiation},
+  author    = {Peter Sharpe and R. John Hansman},
+  booktitle = {{AIAA} {AVIATION} 2022 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2022},
+  doi       = {10.2514/6.2022-3937},
+  x-venue = {AIAA Aviation 2022}
+}
+
+@inproceedings{sharpe2021missionspace,
+  title     = {An Optimization Approach to Mapping the Feasible Mission Space of a High-Altitude Long-Endurance Solar Aircraft},
+  author    = {Peter Sharpe and Annick J. Dewald and R. John Hansman},
+  booktitle = {{AIAA} {AVIATION} 2021 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2021},
+  doi       = {10.2514/6.2021-2451},
+  x-venue = {AIAA Aviation 2021}
+}
+
+@misc{quigley2021reduced,
+  title  = {Reduced Acoustic Signature Propellers},
+  author = {Keegan Quigley and Ryan Fontaine and others},
+  year   = {2021},
+  note   = {AIAA Defense 2021, Advanced Prototypes Session. Peter Sharpe is a co-author},
+  x-venue = {AIAA Defense 2021},
+  x-authors = {Keegan Quigley, Ryan Fontaine, …, Peter Sharpe}
+}
+
+@inproceedings{sharpe2019propellerwing,
+  title     = {Numerical Analysis of Propeller-Wing Interaction in Aircraft with Distributed Electric Propulsion},
+  author    = {Peter Sharpe and Ramesh K. Agarwal},
+  booktitle = {{AIAA} Aviation 2019 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2019},
+  doi       = {10.2514/6.2019-3691},
+  x-venue = {AIAA Aviation 2019}
+}
+
+@inproceedings{sharpe2019wingtip,
+  title     = {Conceptual and Numerical Analysis of Active Wingtip Vortex Cancellation in Propeller-Driven Electric Aircraft},
+  author    = {Peter Sharpe and Ramesh K. Agarwal},
+  booktitle = {{AIAA} Scitech 2019 Forum},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2019},
+  doi       = {10.2514/6.2019-1091},
+  x-venue = {AIAA SciTech 2019}
+}
+
+@inproceedings{flaherty2018helical,
+  title     = {Helical Droplet Heat Exchanger: A Novel Thermal Management Device},
+  author    = {William P. Flaherty and Ryan Fontaine and Peter Sharpe},
+  booktitle = {2018 Joint Thermophysics and Heat Transfer Conference},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  year      = {2018},
+  doi       = {10.2514/6.2018-4183},
+  x-venue = {AIAA Aviation 2018},
+  x-authors = {William P. Flaherty, Ryan Fontaine, Peter Sharpe}
+}
+
+@misc{sharpe2023propellerpatent,
+  title  = {Propeller Design Systems and Methods},
+  author = {Peter Sharpe and Keegan Quigley and Thomas Sebastian and Joseph Belarge and Ryan Fontaine and David Maurer},
+  year   = {2023},
+  note   = {U.S. Patent 11,593,534 B2, assigned to the Massachusetts Institute of Technology},
+  url    = {https://patents.google.com/patent/US11593534B2/en},
+  x-venue = {U.S. Patent 11,593,534, 2023},
+  x-group = {Theses and patent}
+}
+
+@misc{stover2026transition,
+  title  = {A {3D}-Printed Millimeter-Wave Inline Waveguide-to-Coplanar-Waveguide Transition to Enable Dense Spectrometer Arrays for Intensity Mapping Surveys},
+  author = {Austin Stover and Juliang Li and Peter Sharpe and Morgana Iacocca and Audrey Scott and Jessica Zebrowski and Jeff McMahon},
+  year   = {2026},
+  eprint = {2607.04258},
+  archivePrefix = {arXiv},
+  primaryClass  = {astro-ph.IM},
+  url    = {https://arxiv.org/abs/2607.04258},
+  x-venue = {arXiv, 2026},
+  x-group = {With colleagues in other fields},
+  x-links = {Paper https://arxiv.org/abs/2607.04258}
+}
+
+@inproceedings{stover2026hivis,
+  title     = {In-line waveguide-to-chip transitions for the high-density vertical integrated spectrometers ({HI-VIS}) focal plane},
+  author    = {Austin Stover and Juliang Li and Peter Sharpe and Morgana Iacocca and Jessica Zebrowski and Jeffrey McMahon},
+  booktitle = {Millimeter, Submillimeter, and Far-Infrared Detectors and Instrumentation for Astronomy {XIII}},
+  publisher = {SPIE},
+  pages     = {172},
+  year      = {2026},
+  doi       = {10.1117/12.3105242},
+  x-venue = {SPIE Astronomical Telescopes + Instrumentation 2026},
+  x-group = {With colleagues in other fields}
+}
+
+@misc{alvi2026interaction,
+  title  = {The interaction between bird flight styles and their airfoil aerodynamics},
+  author = {F. Alvi and H. A. Zhu and others},
+  year   = {2026},
+  note   = {SICB Annual Meeting. Peter Sharpe is a co-author},
+  x-venue = {SICB Annual Meeting 2026},
+  x-group = {With colleagues in other fields},
+  x-authors = {F. Alvi, H. A. Zhu, …, Peter Sharpe, C. Harvey}
+}
+
+@article{vanreen2025wingsails,
+  title   = {Reducing Aerodynamic Interference Through Layout Optimization of Symmetrically Cambered Wingsails: A Comparative Study of In-Line and Parallel Configurations},
+  author  = {van Reen, Stephan and Lin, Jianfeng and Niu, Jiqiang and Sharpe, Peter and Li, Xiaodong and Yao, Hua-Dong},
+  journal = {Journal of Marine Science and Engineering},
+  volume  = {13},
+  number  = {10},
+  pages   = {1998},
+  year    = {2025},
+  doi     = {10.3390/jmse13101998},
+  x-venue = {Journal of Marine Science and Engineering, 2025},
+  x-group = {With colleagues in other fields}
+}
+
+@inproceedings{vanreen2025omae,
+  title     = {Aerodynamic Optimization of In-Line and Parallel Layouts for Symmetric Cambered Wingsail Installation},
+  author    = {van Reen, Stephan and Zhu, Heng and Lin, Jianfeng and Niu, Jiqiang and Sharpe, Peter and Yao, Hua-Dong},
+  booktitle = {Volume 3: Ocean Engineering; Polar and Arctic Sciences and Technology},
+  publisher = {American Society of Mechanical Engineers},
+  pages     = {V003T06A006},
+  year      = {2025},
+  doi       = {10.1115/OMAE2025-155321},
+  x-venue = {ASME Ocean, Offshore and Arctic Engineering 2025},
+  x-group = {With colleagues in other fields}
+}
+
+@misc{li2024densely,
+  title  = {A Densely Sampled Integral Field Spectrometer to Enable Millimeter-Wave Line Intensity Mapping Surveys},
+  author = {Juliang Li and Peter Sharpe and others},
+  year   = {2024},
+  note   = {Applied Superconductivity Conference},
+  x-venue = {Applied Superconductivity Conference 2024},
+  x-group = {With colleagues in other fields},
+  x-authors = {Juliang Li, Peter Sharpe, et al.}
+}
+
+@inproceedings{stover2024vis,
+  title     = {The Vertical Integrated Spectrometer ({VIS}) focal plane: orders of magnitude improvement in mm-wave {Line} {Intensity} {Mapping} ({LIM}) with an inline waveguide-to-on-chip transition},
+  author    = {Austin R. Stover and Peter D. Sharpe and Juliang Li and Audrey P. Scott and Jessica A. Zebrowski and Jeffrey J. McMahon},
+  booktitle = {Millimeter, Submillimeter, and Far-Infrared Detectors and Instrumentation for Astronomy {XII}},
+  publisher = {SPIE},
+  pages     = {16},
+  year      = {2024},
+  doi       = {10.1117/12.3021460},
+  x-venue = {SPIE Astronomical Telescopes + Instrumentation 2024},
+  x-group = {With colleagues in other fields}
+}
+
+@inproceedings{gaubatz2023hydrogen,
+  title     = {Estimating the Energy Demand of a Hydrogen-Based Long-Haul Air Transportation Network},
+  author    = {Julia Gaubatz and Estelle Martin and Ayaka Miyamoto and Blanca Murga and Peter Sharpe and Marek Travnik and Allison Tsay and Z. Juju Wang and R. John Hansman},
+  booktitle = {2023 International Conference on Future Energy Solutions ({FES})},
+  pages     = {1--6},
+  year      = {2023},
+  doi       = {10.1109/FES57669.2023.10182543},
+  x-venue = {IEEE Future Energy Solutions 2023},
+  x-group = {With colleagues in other fields}
+}
+
+@phdthesis{sharpe2024thesis,
+  title  = {Accelerating Practical Engineering Design Optimization with Computational Graph Transformations},
+  author = {Peter D. Sharpe},
+  school = {Massachusetts Institute of Technology},
+  year   = {2024},
+  url    = {https://dspace.mit.edu/handle/1721.1/157809},
+  x-venue = {PhD thesis, MIT, 2024},
+  x-group = {Theses and patent}
+}
+
+@mastersthesis{sharpe2021aerosandbox,
+  title  = {{AeroSandbox}: A Differentiable Framework for Aircraft Design Optimization},
+  author = {Peter Sharpe},
+  school = {Massachusetts Institute of Technology},
+  year   = {2021},
+  url    = {https://dspace.mit.edu/handle/1721.1/140023},
+  x-venue = {SM thesis, MIT, 2021},
+  x-group = {Theses and patent},
+  x-links = {Code https://github.com/peterdsharpe/AeroSandbox}
+}

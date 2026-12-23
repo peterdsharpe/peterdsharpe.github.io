@@ -1,0 +1,4 @@
+/* Without JavaScript: stills in place of the live figures, and no controls that would do nothing */
+.hero { background: var(--stage) url(../img/hero.webp) 60% 50% / cover; }
+.hero > canvas, .cases, .pause, .drag-note, .theme, .lab-side, .lab-controls, .lab-hint, .lab-stall, .compare-key input, .bars { display: none; }
+.lab-canvas { min-height: 0; }

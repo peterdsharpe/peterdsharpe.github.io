@@ -1,46 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Page not found - Peter Sharpe</title>
+  <title>Page not found | Peter Sharpe</title>
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("ps-theme");
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.setAttribute("data-theme", saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script>try { const t = localStorage.getItem('ps-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
-<body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="/">Peter Sharpe</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/#research">Research</a>
-        <a href="/#software">Software</a>
-        <a href="/#publications">Publications</a>
-        <a href="/#background">Background</a>
-      </nav>
-    </div>
-  </header>
-  <main class="notfound">
-    <div class="notfound-box">
-      <div class="notfound-code">404</div>
-      <h1>Page not found</h1>
-      <p>That link doesn't exist here. Head back to the homepage to see current research, software, and publications.</p>
-      <a class="pill-link primary" href="/">Back to homepage</a>
-    </div>
-  </main>
+<body class="plain-page">
+<main class="wrap publications">
+  <h1>Nothing at this address</h1>
+  <p class="intro">The page may have moved. Try the <a href="/">homepage</a> or the <a href="/publications/">list of publications</a>.</p>
+</main>
 </body>
 </html>
